@@ -720,7 +720,12 @@ def aplicar_estructura(posts):
         if lim is not None:                        # fuera los recopilatorios sueltos y lo anterior a la fecha de inicio
             en_caps = set().union(*[set(by[c]['posts']) for c in e.get('capitulos', []) if c in by]) if e.get('capitulos') else set()
             for q in posts:
-                if t in q['h'] and q['i'] not in en_caps and ((lim.get('desde') and q['d'] < lim['desde']) or q['s'] in ('m', 'x')):
+                # los recopilatorios (mucho más, EXTRA!) solo llevan el tema si alguna de sus piezas lo trata (en el especial salen esas piezas)
+                if q['s'] in ('m', 'x') and q['i'] not in en_caps:
+                    pz = PZ.get(q['i']) or PZ_VIEJO.get(q['i']) or []
+                    trata = any(len(z) > 7 and isinstance(z[7], list) and t in z[7] for z in pz)
+                    q['h'] = sorted(set(q['h']) | {t}) if trata else [x for x in q['h'] if x != t]
+                if t in q['h'] and q['i'] not in en_caps and lim.get('desde') and q['d'] < lim['desde']:
                     q['h'] = [x for x in q['h'] if x != t]
             e['posts'] = sorted({q['i'] for q in posts if t in q['h']})
         else:
