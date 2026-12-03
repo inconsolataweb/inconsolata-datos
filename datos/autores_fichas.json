@@ -493,5 +493,29 @@
     "oficio": "ilustrador/a",
     "pais": "España",
     "cc": "es"
+  },
+  "Jose María Nieto": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Mikel Casal": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Jorge Arévalo": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Rodolfo Sciamarella": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Edgardo Carosia": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Carlos Rivaherrera": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
   }
 }

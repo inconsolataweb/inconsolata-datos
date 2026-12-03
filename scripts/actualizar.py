@@ -553,6 +553,14 @@ def clasificar(p):
                 tp = TIPO_N.get(nz(F[0]), '') if len(F) > 1 else ''
                 piezas.append(pieza_de(txt(b[0][1]) if b else t_.split(',')[0], au, fe, im, tp))
         piezas = [z for z in piezas if z[2]]
+    # piezas puestas a mano en ajustes_posts.json («piezas»: [{im, tipo, medio, autores, fecha, titulo, etq}]), p. ej. en especiales web
+    for zj in (AJ.get(str(p['id'])) or {}).get('piezas') or []:
+        md_ = medio_de(zj.get('medio', ''), fecha, [])
+        pa_ = sorted({AUT.index(ALIAS['autores'].get(nz(n), n)) for n in zj.get('autores', []) if ALIAS['autores'].get(nz(n), n) in AUT})
+        piezas.append([zj.get('im', ''), zj.get('tipo', 'ilus'), [MED.index(md_)] if md_ in MED else [], pa_, zj.get('etq', []), zj.get('fecha', ''), zj.get('titulo', '')])
+        if md_ and md_ not in medios: medios.append(md_)
+        for i_ in pa_:
+            if AUT[i_] not in autores: autores.add(AUT[i_])
     # temas de cada pieza (índice 7): en mucho más y EXTRA!, los de su propio texto y etiquetas; en el resto, los del post
     quita_t = {nz(t) for t in (AJ.get(str(p['id'])) or {}).get('menos', [])}
     th_post = sorted(TEM.index(t) for t in temas if t in TEM)
@@ -837,7 +845,7 @@ def obras(posts):
     """Cada trabajo por separado: un mucho más, un EXTRA! o un post de Actualidad Económica cuenta una vez por pieza
     (con su medio, sus autores, su tipo, sus temas y su fecha); el resto de posts, una vez."""
     for q in posts:
-        pz = (PZ.get(q['i']) or PZ_VIEJO.get(q['i'])) if q['s'] in ('m', 'x', 'a') else None
+        pz = (PZ.get(q['i']) or PZ_VIEJO.get(q['i'])) if q['s'] in ('m', 'x', 'a', 'w') else None
         if not pz:
             yield q
             continue

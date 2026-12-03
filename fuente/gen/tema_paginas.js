@@ -12,7 +12,7 @@ function contar(ps,f){var c={};ps.forEach(function(p){f(p).forEach(function(v){c
 var CTXP=null;
 // cada trabajo por separado: las piezas de mucho más, EXTRA! y Actualidad Económica se listan y se cuentan una a una
 function obrasA(A){if(A._ob)return A._ob;var o=[];A.posts.forEach(function(p){
- if((p.s==='m'||p.s==='x'||p.s==='a')&&p.pz&&p.pz.length)p.pz.forEach(function(z,k){var y=Object.create(p);y._pz=z;y._k=k;y.m=z[2]||[];y.a=z[3]||[];y.k=z[1]?[z[1]]:p.k;
+ if((p.s==='m'||p.s==='x'||p.s==='a'||p.s==='w')&&p.pz&&p.pz.length)p.pz.forEach(function(z,k){var y=Object.create(p);y._pz=z;y._k=k;y.m=z[2]||[];y.a=z[3]||[];y.k=z[1]?[z[1]]:p.k;
   y.h=Array.isArray(z[7])?z[7]:[];y.f=z[5]||p.f;y.n=1;o.push(y);});
  else o.push(p);});A._ob=o;return o;}
 // fechas: en fichas, especiales y estadísticas cuenta la del trabajo (cuadro negro, o la de la pieza en mucho más y EXTRA!), no la de publicación
@@ -358,8 +358,8 @@ function cronoPag(A,cat,ES,CR){
 function fichaN(n){var c=(cat0&&cat0.medios||[]).find(function(m){return m.n===n;});return c&&c.ficha?fichaMedio(c):'/buscador#q='+encodeURIComponent(n);}
 // buscador y páginas de temas: cada pieza de mucho más y EXTRA! es una entrada, con su título, su medio, sus autores y sus temas
 function obrasBus(P,A){var pz={};if(A)A.posts.forEach(function(q){if(q.pz&&q.pz.length)pz[q.i]=q.pz;});var o=[];
- P.forEach(function(p){var zs=(p.s==='m'||p.s==='x'||p.s==='a')&&pz[p.i];if(!zs){o.push(p);return;}
-  zs.forEach(function(z,k){o.push({i:p.i,u:p.u+(p.s==='a'?'#ae-':'#mm-')+(k+1),d:z[5]||p.d,s:p.s,k:z[1]?[z[1]]:p.k,t:p.s==='x'?'':(z[6]||''),b:'',_pz:1,
+ P.forEach(function(p){var zs=(p.s==='m'||p.s==='x'||p.s==='a'||p.s==='w')&&pz[p.i];if(!zs){o.push(p);return;}
+  zs.forEach(function(z,k){o.push({i:p.i,u:p.u+(p.s==='w'?'':(p.s==='a'?'#ae-':'#mm-')+(k+1)),d:z[5]||p.d,s:p.s,k:z[1]?[z[1]]:p.k,t:p.s==='x'?'':(z[6]||''),b:'',_pz:1,
    x:fold((z[6]||'')+' '+(z[4]||[]).join(' ')),m:z[2]||[],a:z[3]||[],h:Array.isArray(z[7])?z[7]:[],g:p.g||[],im:z[0]||p.im,r:p.r,n:1});});});
  return o;}
 function buscadorPag(D){

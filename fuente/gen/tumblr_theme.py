@@ -100,6 +100,14 @@ iframe.tmblr-iframe,iframe[class*="tmblr-iframe"]{top:auto!important;bottom:10px
 .lt-web.ew-pt .lt-cv{display:block;grid-column:2;grid-row:1/3;width:100%;margin:4px 0 12px;transform:rotate(3deg)}
 .lt-web.ew-pt .lt-cv img{display:block;width:100%;height:auto;box-shadow:0 14px 30px rgba(5,8,25,.55)}
 @media (max-width:900px){.v-home .ew.ew-mf.ew-pt .ew-in{grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:32px}}
+/* banda «duelo» (p. ej. /versiones29n): mitad roja y mitad azul, con la imagen del especial ancha a la derecha */
+.ew-mf .ewdu{background:linear-gradient(90deg,#C4242C 0,#C4242C 50%,#1E4892 50%,#1E4892 100%)}
+.ew-mf .ewdu::after{background:linear-gradient(90deg,rgba(22,20,15,.86) 0,rgba(22,20,15,.55) 45%,rgba(22,20,15,.1) 100%)}
+.lt-web.ew-mf .ewdu::after{background:rgba(22,20,15,.62)}
+.v-home .ew.ew-mf.ew-pt.ew-du .ew-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.v-home .ew-du .ew-cv{transform:none;max-width:none}.v-home .ew-du .ew-cv:hover{transform:translateY(-4px)}
+.v-home .ew-du .ew-cv img{border:6px solid #fff}
+.lt-web.ew-pt.ew-du{display:flex;flex-direction:column}.lt-web.ew-du .lt-cv{order:-1;width:100%;transform:none;margin:0 0 14px}
 .ew-mf .ewpt::after{background:linear-gradient(90deg,rgba(20,28,62,.94) 0,rgba(20,28,62,.8) 45%,rgba(20,28,62,.3) 100%)}
 @media (prefers-reduced-motion:reduce){.ew-mf .ewmf-p{animation:none}}
 .v-home .ew.ew-mf .ew-in{grid-template-columns:minmax(0,1fr);max-width:none;padding-bottom:110px}
@@ -798,11 +806,11 @@ document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!==
  i.src=n===0&&m[3]!=='main'?'https://cdn.jsdelivr.net/gh/'+m[1]+'/'+m[2]+'@main/'+m[4]:'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3]+'/'+m[4];},true);
 // /bienvenida: la página de presentación ocupa toda la ventana (se sirve desde los datos, igual que el resto del código)
 // páginas especiales a pantalla completa (/bienvenida, /eps50…): se sirven desde assets/<nombre>/index.html; %%B%% es su carpeta
-var INC_PE=(location.pathname.match(/^\/(bienvenida|eps50|america250)(?:\.html)?\/?$/)||[])[1]||'';
+var INC_PE=(location.pathname.match(/^\/(bienvenida|eps50|america250|versiones29n)(?:\.html)?\/?$/)||[])[1]||'';
 window.INC_BV=!!INC_PE;
 (function(){if(!window.INC_BV)return;var h=document.documentElement;h.classList.add('montado');h.style.visibility='hidden';
  // los especiales pesados viven en la rama «especiales» (jsDelivr no sirve repositorios de más de 50 MB y cada rama cuenta aparte)
- var EN_RAMA={eps50:1,america250:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@especiales/';
+ var EN_RAMA={eps50:1,america250:1,versiones29n:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@especiales/';
  var base=EN_RAMA[INC_PE]?ESPB+INC_PE+'/':(window.INC_BASE||'https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@main/')+'assets/'+INC_PE+'/';
  var pidePE=function(u){return fetch(u+'index.html').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});};
  pidePE(base).catch(function(){return pidePE(base.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^@]+)@([^/]+)\//,'https://raw.githubusercontent.com/$1/$2/$3/'));})
