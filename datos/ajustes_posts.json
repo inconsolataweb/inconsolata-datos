@@ -394,10 +394,10 @@
     "tipo": "ilus",
     "medio": "El País",
     "autores": [
-     "Rodolfo Sciamarella"
+     "Agustín Sciammarella"
     ],
     "fecha": "2026-11-30",
-    "titulo": "Pedro Sánchez, según Rodolfo Sciamarella",
+    "titulo": "Pedro Sánchez, según Agustín Sciammarella",
     "etq": [
      "elecciones 29-n",
      "ilustraciones"
@@ -408,10 +408,10 @@
     "tipo": "ilus",
     "medio": "El País",
     "autores": [
-     "Rodolfo Sciamarella"
+     "Agustín Sciammarella"
     ],
     "fecha": "2026-11-30",
-    "titulo": "Alberto Núñez Feijóo, según Rodolfo Sciamarella",
+    "titulo": "Alberto Núñez Feijóo, según Agustín Sciammarella",
     "etq": [
      "elecciones 29-n",
      "ilustraciones"
@@ -557,6 +557,21 @@
      "ilustraciones"
     ]
    }
+  ]
+ },
+ "113783436737": {
+  "autores": [
+   "Agustín Sciammarella"
+  ]
+ },
+ "190141789022": {
+  "autores": [
+   "Agustín Sciammarella"
+  ]
+ },
+ "713873013271101440": {
+  "autores": [
+   "Agustín Sciammarella"
   ]
  }
 }

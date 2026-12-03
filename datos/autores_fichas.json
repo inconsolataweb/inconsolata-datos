@@ -506,15 +506,15 @@
     "genero": "autor",
     "oficio": "ilustrador/a"
   },
-  "Rodolfo Sciamarella": {
-    "genero": "autor",
-    "oficio": "ilustrador/a"
-  },
   "Edgardo Carosia": {
     "genero": "autor",
     "oficio": "ilustrador/a"
   },
   "Carlos Rivaherrera": {
+    "genero": "autor",
+    "oficio": "ilustrador/a"
+  },
+  "Agustín Sciammarella": {
     "genero": "autor",
     "oficio": "ilustrador/a"
   }

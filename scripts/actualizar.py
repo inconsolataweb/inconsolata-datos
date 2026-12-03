@@ -403,6 +403,9 @@ def clasificar(p):
                     autores.add(ALIAS['autores'][nz(n)])
                 elif not ALIAS['medios'].get(nz(n)):
                     PEND['autores'].setdefault(n, []).append(p['post_url'])
+    # autores puestos a mano en ajustes_posts.json («autores»)
+    for n in (AJ.get(str(p['id'])) or {}).get('autores') or []:
+        autores.add(ALIAS['autores'].get(nz(n), n))
     pajar = ' ' + nz(texto) + ' '
     for k, n in CONOCIDOS.items():
         if len(k) > 8 and ' ' in k and (' ' + k + ' ') in pajar:
