@@ -52,7 +52,7 @@ var INC_PE=(location.pathname.match(/^\/(bienvenida|eps50|america250|versiones29
 window.INC_BV=!!INC_PE;
 (function(){if(!window.INC_BV)return;var h=document.documentElement;h.classList.add('montado');h.style.visibility='hidden';
  // los especiales pesados viven en la rama \u00abespeciales\u00bb (jsDelivr no sirve repositorios de m\u00e1s de 50 MB y cada rama cuenta aparte)
- var EN_RAMA={eps50:1,america250:1,versiones29n:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@especiales/';
+ var EN_RAMA={eps50:1,america250:1,versiones29n:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@077bd2c214ff1b06b73468856678077cfc74a80c/';
  var base=EN_RAMA[INC_PE]?ESPB+INC_PE+'/':(window.INC_BASE||'https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@main/')+'assets/'+INC_PE+'/';
  var pidePE=function(u){return fetch(u+'index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});};
  pidePE(base).catch(function(){return pidePE(base.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^@]+)@([^/]+)\//,'https://raw.githubusercontent.com/$1/$2/$3/'));})

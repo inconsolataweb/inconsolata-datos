@@ -810,13 +810,20 @@ var INC_PE=(location.pathname.match(/^\/(bienvenida|eps50|america250|versiones29
 window.INC_BV=!!INC_PE;
 (function(){if(!window.INC_BV)return;var h=document.documentElement;h.classList.add('montado');h.style.visibility='hidden';
  // los especiales pesados viven en la rama «especiales» (jsDelivr no sirve repositorios de más de 50 MB y cada rama cuenta aparte)
- var EN_RAMA={eps50:1,america250:1,versiones29n:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@especiales/';
+ var EN_RAMA={eps50:1,america250:1,versiones29n:1},ESPB='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@__ESPV__/';
  var base=EN_RAMA[INC_PE]?ESPB+INC_PE+'/':(window.INC_BASE||'https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@main/')+'assets/'+INC_PE+'/';
  var pidePE=function(u){return fetch(u+'index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});};
  pidePE(base).catch(function(){return pidePE(base.replace(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^@]+)@([^/]+)\//,'https://raw.githubusercontent.com/$1/$2/$3/'));})
  .then(function(t){window.INC_BIENVENIDA=1;t=t.split('%%B%%').join(base);document.open();document.write(t);document.close();})
  .catch(function(e){console.error('inconsolata»: bienvenida',e);h.style.visibility='';});})();
 '''
+# versión fija de la rama «especiales» (su último commit): así jsDelivr no puede servir una copia vieja de esas páginas
+import subprocess
+try:
+    _ESPV = subprocess.run(['git', '-C', _H, 'rev-parse', 'origin/especiales'], capture_output=True, text=True).stdout.strip() or 'especiales'
+except Exception:
+    _ESPV = 'especiales'
+BIENVENIDA = BIENVENIDA.replace('__ESPV__', _ESPV)
 JS_FINAL = BIENVENIDA + JS.replace('__SYMS__', json.dumps('<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + re.sub(r'</?svg[^>]*>', '', symbols() + tema_symbols()) + '</svg>', ensure_ascii=False)).replace('__VJS__', VJS.replace('ESPIRAL', json.dumps(ESPIRAL_COLOR))).replace('__TN__', json.dumps({k: v[0] for k, v in TIPOS.items()}, ensure_ascii=False)).replace('__TS__', json.dumps([tslug(n) for n in _TEM])).replace('__PJS__', PJS).replace('__PAGJS__', PAG_JS)
 JS_FINAL += r"""
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}
