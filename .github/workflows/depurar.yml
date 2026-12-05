@@ -12,6 +12,8 @@ jobs:
       - name: Descargar
         run: |
           for u in ${{ inputs.url }}; do
-            n=$(curl -sL --max-time 60 "$u" | grep -o 'Rodolfo[^<"]\{0,30\}\|Agust[^<"]\{0,30\}\|"status":[^,]*' | sort | uniq -c | tr '\n' ' ')
-            echo "RES $u :: $n"
+            curl -sL -o p.html -w "RES $u :: %{http_code} %{url_effective} %{size_download}\n" --max-time 60 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15" "$u"
+            grep -o '<title>[^<]*</title>' p.html | head -1
+            grep -o 'class="[a-z -]*\(archive\|tumblelog\|post\)[a-z -]*"' p.html | sort | uniq -c | head -10
+            head -c 1500 p.html; echo
           done
