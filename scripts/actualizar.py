@@ -346,6 +346,9 @@ def clasificar(p):
     cuerpo = (p.get('body') or '') + (p.get('caption') or '') + (p.get('description') or '')
     if os.environ.get('DEPURA') and str(p['id']) == os.environ['DEPURA']:
         print('DEPURA_JSON', json.dumps(p, ensure_ascii=False))
+        # los cuerpos largos se cortan en el registro: también párrafo a párrafo
+        for k_, para_ in enumerate(re.findall(r'<(?:p|li|h\d)[^>]*>(.*?)</(?:p|li|h\d)>', cuerpo, re.S)):
+            print('DEPURA_P', k_, txt(para_)[:600])
     # piezas con tipo y etiquetas delante: «cartografía | elecciones 29-N, encuestas | Trabajo: … | Autor: … | Medio: …»
     tipos_pz, etq_pz = [], []
     for para in re.findall(r'<p>(.*?)</p>', cuerpo, re.S):
