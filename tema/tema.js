@@ -247,7 +247,8 @@ function vMM(o){
      var c0=t0.match(/^(.{8,140}?),\s+(el|del|durante|en)\s/);
      if(c0&&t0.length<220)r.tr=c0[1];else r.desc=nx.innerHTML;
     }
-    var fm=tx.match(/(\d{1,2})\s+de\s+([a-z\u00e1\u00e9\u00ed\u00f3\u00fa]+)/i);if(fm&&MESES.indexOf(fm[2].toLowerCase())>=0)r.fe=fm[1]+' de '+fm[2].toLowerCase();
+    // varios d\u00edas del mismo mes (\u00abdel 6 y 7 de diciembre\u00bb): se muestran todos
+    var fm=tx.match(/(\d{1,2}(?:\s*(?:,|y|e)\s*\d{1,2})*)\s+de\s+([a-z\u00e1\u00e9\u00ed\u00f3\u00fa]+)/i);if(fm&&MESES.indexOf(fm[2].toLowerCase())>=0)r.fe=fm[1].replace(/\s*,\s*/g,', ').replace(/\s+(y|e)\s+/g,' $1 ')+' de '+fm[2].toLowerCase();
    }}
   r.mo=medioPor(cat,r.md);r.tipo=r.tp||tipoDe(r.tr||r.desc||'',def);r.es=espDeEtq(r.etq);return r;});
  var lb=it.map(function(r,i){return {src:r.im.src,cap:(r.md?(r.mo?r.mo.n:r.md)+' \u00b7 ':'')+(r.tr||'imagen '+(i+1))+' \u00b7 '+(i+1)+' de '+n};});
@@ -728,7 +729,7 @@ function portada(meta,cat){
   // el mucho m\u00e1s manda arriba desde que sale (domingo) hasta el d\u00eda siguiente a las 16:00, aunque se publique algo despu\u00e9s
   var ayer=new Date(Date.now()-864e5),ayerISO=ayer.getFullYear()+'-'+('0'+(ayer.getMonth()+1)).slice(-2)+'-'+('0'+ayer.getDate()).slice(-2);
   var mmFresco=mm&&(mm.d===hoy||(mm.d===ayerISO&&new Date().getHours()<16));
-  if(wP&&wP.s==='w'){arriba=webSec(wP,P.w);usados[wP.id]=1;var sinHero=true;if(mmFresco){arriba+=mmSec(mm,true);mm.arriba=true;}}
+  if(wP&&wP.s==='w'){arriba=webSec(wP,P.w);usados[wP.id]=1;var sinHero=true;if(mmFresco){arriba=mmSec(mm,true)+arriba;mm.arriba=true;}}  // el mucho m\u00e1s reci\u00e9n salido va encima del especial
   else if(mm&&(mmFresco||(top&&top.s==='m'))){arriba=mmSec(mm,true);mm.arriba=true;if(top&&top.s==='x'){arriba+=xdaySec(top);usados[top.id]=1;}}
   else if(top&&top.s==='x'){arriba=xdaySec(top);usados[top.id]=1;}
   var resto=L.filter(function(p){return !usados[p.id];});
@@ -744,7 +745,7 @@ function portada(meta,cat){
   if(f&&f.especial){var e=P.esp.find(function(x){return x[1]===f.especial;});if(e){var ti=cat.temas.findIndex(function(t){return t.n===e[2];});
    var tt=ti>=0?P.temas.find(function(t){return t[0]===ti;}):null;esp={t:e[0],slug:e[1],n:e[3],im:f.img||(tt&&tt[4][0])||'',ic:ti>=0?TS[ti]:''};}}
   var tm=temasSec(P,cat,esp),LITE=document.documentElement.classList.contains('lite');
-  if(LITE)home.innerHTML=liteHome({P:P,cat:cat,mm:mm,mmTop:!!(mm&&mm.arriba&&!(wP&&wP.s==='w')),web:wP&&wP.s==='w'?wP:null,h:h,ult:ult,f:f,tm:tm,dd:dd,hoy:EF[hoyISO().slice(8)]});
+  if(LITE)home.innerHTML=liteHome({P:P,cat:cat,mm:mm,mmTop:!!(mm&&mm.arriba),web:wP&&wP.s==='w'?wP:null,h:h,ult:ult,f:f,tm:tm,dd:dd,hoy:EF[hoyISO().slice(8)]});
   else home.innerHTML='<div class="v-home">'+cabecera()+faldon(f,cat)+arriba+'<div class="wrap">'+(h?hero(h):'')+
    '<section><div class="sec-head"><h2 class="serif">lo <em class="soft">\u00faltimo</em></h2><a href="/archive" class="underline">Todo el archivo \u00bb</a></div>'+
    (document.documentElement.classList.contains('lite')?'<div class="lite-lista">'+ult.map(liteFila).join('')+'</div>':'<div class="scatter">'+ult.map(function(p,i){return hoja(p,i,pos[i]);}).join('')+'</div>')+'<div class="mas"><a href="/page/2" class="btn-ink">M\u00e1s entradas \u00bb</a></div></section></div>'+
@@ -793,7 +794,7 @@ function liteHome(o){var P=o.P,cat=o.cat,mm=o.mm,COL=['c-mag','c-cya','c-ink','c
  var MD=(P.med.l||[]).map(function(r){return medioN(cat,r[0]);}).filter(function(m){return m.ficha&&m.av;}).slice(0,14);
  var hoy=o.hoy||[],y=new Date().getFullYear();hoy=hoy.filter(function(r){return +r[0]<y;}).slice(0,6);
  var dlg=document.createElement('div');dlg.innerHTML=o.tm.html;var dls=[].map.call(dlg.querySelectorAll('dialog'),function(d){return d.outerHTML;}).join('');
- var top=o.web?ltWeb(o.web,P.w):(o.mmTop&&mm?ltMM(mm):(o.h?ltHero(o.h,'Lo \u00faltimo \u00bb'):''));
+ var top=(o.mmTop&&mm?ltMM(mm):'')+(o.web?ltWeb(o.web,P.w):(o.mmTop&&mm?'':(o.h?ltHero(o.h,'Lo \u00faltimo \u00bb'):'')));
  return '<div class="v-home lt"><aside class="tira" id="tira" aria-label="Aviso" hidden></aside>'+(o.f?faldon(o.f,cat):'')+top+'<aside class="colav" id="prueba" aria-label="Aviso" hidden></aside>'+
   (mm&&!o.mmTop?ltMM(mm):'')+
   ltSec('Lo <em>\u00faltimo</em>','Archivo \u00bb','/archive')+'<div class="lt-sw lt-car">'+(o.h&&(o.web||o.mmTop)?[o.h]:[]).concat(o.ult).map(ltCarta).join('')+'<a class="lt-fin" href="/page/2"><b>+</b>M\u00e1s entradas \u00bb</a></div>'+

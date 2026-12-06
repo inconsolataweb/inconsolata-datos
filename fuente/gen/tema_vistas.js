@@ -133,7 +133,8 @@ function vMM(o){
      var c0=t0.match(/^(.{8,140}?),\s+(el|del|durante|en)\s/);
      if(c0&&t0.length<220)r.tr=c0[1];else r.desc=nx.innerHTML;
     }
-    var fm=tx.match(/(\d{1,2})\s+de\s+([a-záéíóú]+)/i);if(fm&&MESES.indexOf(fm[2].toLowerCase())>=0)r.fe=fm[1]+' de '+fm[2].toLowerCase();
+    // varios días del mismo mes («del 6 y 7 de diciembre»): se muestran todos
+    var fm=tx.match(/(\d{1,2}(?:\s*(?:,|y|e)\s*\d{1,2})*)\s+de\s+([a-záéíóú]+)/i);if(fm&&MESES.indexOf(fm[2].toLowerCase())>=0)r.fe=fm[1].replace(/\s*,\s*/g,', ').replace(/\s+(y|e)\s+/g,' $1 ')+' de '+fm[2].toLowerCase();
    }}
   r.mo=medioPor(cat,r.md);r.tipo=r.tp||tipoDe(r.tr||r.desc||'',def);r.es=espDeEtq(r.etq);return r;});
  var lb=it.map(function(r,i){return {src:r.im.src,cap:(r.md?(r.mo?r.mo.n:r.md)+' · ':'')+(r.tr||'imagen '+(i+1))+' · '+(i+1)+' de '+n};});
