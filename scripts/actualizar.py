@@ -44,7 +44,7 @@ def api_posts():
         try:
             with urllib.request.urlopen(f'https://api.tumblr.com/v2/blog/{BLOG}.tumblr.com/posts?api_key={key}&id={dep}', timeout=60) as r:
                 for q in json.load(r)['response']['posts']:
-                    print('DEPURA_JSON', json.dumps(q, ensure_ascii=False))
+                    print('DEPURA_JSON', json.dumps(q, ensure_ascii=False)[:60000])
         except Exception as e:
             print('DEPURA error', e)
     off = 0
@@ -345,7 +345,7 @@ def clasificar(p):
         return None
     cuerpo = (p.get('body') or '') + (p.get('caption') or '') + (p.get('description') or '')
     if os.environ.get('DEPURA') and str(p['id']) == os.environ['DEPURA']:
-        print('DEPURA_JSON', json.dumps(p, ensure_ascii=False))
+        print('DEPURA_JSON', json.dumps({k: v for k, v in p.items() if k not in ('body', 'trail', 'reblog', 'content', 'layout')}, ensure_ascii=False)[:20000])
         # los cuerpos largos se cortan en el registro: también párrafo a párrafo
         for k_, para_ in enumerate(re.findall(r'<(?:p|li|h\d)[^>]*>(.*?)</(?:p|li|h\d)>', cuerpo, re.S)):
             print('DEPURA_P', k_, txt(para_)[:600])
