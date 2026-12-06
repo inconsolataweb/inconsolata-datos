@@ -255,7 +255,7 @@ function cabecera(){var d=new Date(),t=d.toLocaleDateString('es-ES',{weekday:'lo
   
   '<div class="side"><div class="side-top"><div class="reg-w"><button class="rbtn" id="rbtn" aria-expanded="false" aria-controls="panel"><span class="sr">Novedades de la web</span><svg viewBox="0 0 64 64" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="8"/><path d="M32 4v56M4 32h56"/></svg><span class="dot" aria-hidden="true"></span></button>'+
   '<div class="panel" id="panel" hidden><h3><span>Novedades de la web</span><span class="cmyk" aria-hidden="true"><span style="background:#00A0DC"></span><span style="background:#E5007E"></span><span style="background:#FFD400"></span><span style="background:#16140F"></span></span></h3><ul></ul><a class="all" href="/novedades">Todas las novedades »</a></div></div></div>'+
-  '<span class="mini soft">inconsolata<span style="color:var(--accent)">»</span></span><span class="tagline">la web del diseño periodístico</span></div></header>'+
+  '<span class="mini soft">inconsolata<span class="mini-q" style="color:var(--accent)">»</span></span><span class="tagline">la web del diseño periodístico</span></div></header>'+
   '<aside class="tira" id="tira" aria-label="Aviso" hidden></aside><aside class="colav" id="prueba" aria-label="Aviso" hidden></aside></div>';}
 
 function faldon(f,cat){if(!f||!f.t||(f.hasta&&f.hasta<hoyISO()))return '';

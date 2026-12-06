@@ -683,7 +683,7 @@ function cabecera(){var d=new Date(),t=d.toLocaleDateString('es-ES',{weekday:'lo
   
   '<div class="side"><div class="side-top"><div class="reg-w"><button class="rbtn" id="rbtn" aria-expanded="false" aria-controls="panel"><span class="sr">Novedades de la web</span><svg viewBox="0 0 64 64" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="8"/><path d="M32 4v56M4 32h56"/></svg><span class="dot" aria-hidden="true"></span></button>'+
   '<div class="panel" id="panel" hidden><h3><span>Novedades de la web</span><span class="cmyk" aria-hidden="true"><span style="background:#00A0DC"></span><span style="background:#E5007E"></span><span style="background:#FFD400"></span><span style="background:#16140F"></span></span></h3><ul></ul><a class="all" href="/novedades">Todas las novedades \u00bb</a></div></div></div>'+
-  '<span class="mini soft">inconsolata<span style="color:var(--accent)">\u00bb</span></span><span class="tagline">la web del dise\u00f1o period\u00edstico</span></div></header>'+
+  '<span class="mini soft">inconsolata<span class="mini-q" style="color:var(--accent)">\u00bb</span></span><span class="tagline">la web del dise\u00f1o period\u00edstico</span></div></header>'+
   '<aside class="tira" id="tira" aria-label="Aviso" hidden></aside><aside class="colav" id="prueba" aria-label="Aviso" hidden></aside></div>';}
 
 function faldon(f,cat){if(!f||!f.t||(f.hasta&&f.hasta<hoyISO()))return '';
@@ -1827,7 +1827,8 @@ function autocompleta(cat){
  if(!on)return;document.documentElement.classList.add('navidad');
  var pon=function(){[].forEach.call(document.querySelectorAll('header.head,.lite-bar,.masthead'),function(h){if(h.querySelector('.nieve-nav'))return;
   var n=document.createElement('div'),x='';n.className='nieve-nav';n.setAttribute('aria-hidden','true');
-  for(var i=0;i<26;i++){var sz=[3,4,4,5][i%4],du=10+(i*7)%9;x+='<i style="left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
+  var N=h.classList.contains('masthead')?90:(h.classList.contains('lite-bar')?28:50),alto=Math.max(h.offsetHeight,40)+20,lento=alto<200?alto/200:1;n.style.setProperty('--dy',alto+'px');
+  for(var i=0;i<N;i++){var sz=[4,5,6,7,5][i%5],du=Math.max(3,(8+(i*7)%8)*lento);x+='<i style="left:'+((i*37+i*i*3)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
   n.innerHTML=x;h.insertBefore(n,h.firstChild);});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}

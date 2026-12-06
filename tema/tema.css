@@ -187,12 +187,12 @@ footer{background:var(--ink);color:var(--paper)}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
 /* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada a\f1 o): comillas del logo en rojo y nieve fina en la cabecera */
-html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span{color:#B3121F}
+html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span,html.navidad .mast .reg.q,html.navidad .mini-q{color:#B3121F!important}
 html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
 .nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:0}
 .head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
-.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.14),0 1px 2px rgba(22,20,15,.12);animation:incNieve linear infinite}
-@keyframes incNieve{to{transform:translate(var(--dx),520px)}}
+.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.2),0 1px 3px rgba(22,20,15,.18);animation:incNieve linear infinite}
+@keyframes incNieve{to{transform:translate(var(--dx),var(--dy,520px))}}
 @media (prefers-reduced-motion:reduce){.nieve-nav i{animation:none;top:auto}}
 /* cortina de carga: hasta que la vista est\e1  montada solo se ve el logo; si algo fallase, a los 6 s se ense\f1 a lo que haya */
 html:not(.montado) body>*{visibility:hidden;animation:incVer 0s 6s forwards}

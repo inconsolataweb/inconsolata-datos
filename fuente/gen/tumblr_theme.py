@@ -37,12 +37,12 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
 
 TCSS = """
 /* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada año): comillas del logo en rojo y nieve fina en la cabecera */
-html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span{color:#B3121F}
+html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span,html.navidad .mast .reg.q,html.navidad .mini-q{color:#B3121F!important}
 html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
 .nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:0}
 .head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
-.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.14),0 1px 2px rgba(22,20,15,.12);animation:incNieve linear infinite}
-@keyframes incNieve{to{transform:translate(var(--dx),520px)}}
+.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.2),0 1px 3px rgba(22,20,15,.18);animation:incNieve linear infinite}
+@keyframes incNieve{to{transform:translate(var(--dx),var(--dy,520px))}}
 @media (prefers-reduced-motion:reduce){.nieve-nav i{animation:none;top:auto}}
 /* cortina de carga: hasta que la vista está montada solo se ve el logo; si algo fallase, a los 6 s se enseña lo que haya */
 html:not(.montado) body>*{visibility:hidden;animation:incVer 0s 6s forwards}
@@ -840,7 +840,8 @@ JS_FINAL += r"""
  if(!on)return;document.documentElement.classList.add('navidad');
  var pon=function(){[].forEach.call(document.querySelectorAll('header.head,.lite-bar,.masthead'),function(h){if(h.querySelector('.nieve-nav'))return;
   var n=document.createElement('div'),x='';n.className='nieve-nav';n.setAttribute('aria-hidden','true');
-  for(var i=0;i<26;i++){var sz=[3,4,4,5][i%4],du=10+(i*7)%9;x+='<i style="left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
+  var N=h.classList.contains('masthead')?90:(h.classList.contains('lite-bar')?28:50),alto=Math.max(h.offsetHeight,40)+20,lento=alto<200?alto/200:1;n.style.setProperty('--dy',alto+'px');
+  for(var i=0;i<N;i++){var sz=[4,5,6,7,5][i%5],du=Math.max(3,(8+(i*7)%8)*lento);x+='<i style="left:'+((i*37+i*i*3)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
   n.innerHTML=x;h.insertBefore(n,h.firstChild);});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}
