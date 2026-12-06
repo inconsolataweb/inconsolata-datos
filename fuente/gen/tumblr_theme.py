@@ -36,6 +36,14 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
         '<div class="mh-prog" aria-hidden="true"><span id="mh-bar"></span></div></div>')
 
 TCSS = """
+/* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada año): comillas del logo en rojo y nieve fina en la cabecera */
+html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span{color:#B3121F}
+html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
+.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:0}
+.head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
+.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.14),0 1px 2px rgba(22,20,15,.12);animation:incNieve linear infinite}
+@keyframes incNieve{to{transform:translate(var(--dx),520px)}}
+@media (prefers-reduced-motion:reduce){.nieve-nav i{animation:none;top:auto}}
 /* cortina de carga: hasta que la vista está montada solo se ve el logo; si algo fallase, a los 6 s se enseña lo que haya */
 html:not(.montado) body>*{visibility:hidden;animation:incVer 0s 6s forwards}
 html:not(.montado) body::before{content:'inc»';position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font:italic 900 72px/1.1 'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;background:linear-gradient(90deg,#16140F 0 70%,#D1006F 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 6px;z-index:9999;pointer-events:none;animation:incFuera 0s 6s forwards}
@@ -826,6 +834,15 @@ except Exception:
 BIENVENIDA = BIENVENIDA.replace('__ESPV__', _ESPV)
 JS_FINAL = BIENVENIDA + JS.replace('__SYMS__', json.dumps('<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + re.sub(r'</?svg[^>]*>', '', symbols() + tema_symbols()) + '</svg>', ensure_ascii=False)).replace('__VJS__', VJS.replace('ESPIRAL', json.dumps(ESPIRAL_COLOR))).replace('__TN__', json.dumps({k: v[0] for k, v in TIPOS.items()}, ensure_ascii=False)).replace('__TS__', json.dumps([tslug(n) for n in _TEM])).replace('__PJS__', PJS).replace('__PAGJS__', PAG_JS)
 JS_FINAL += r"""
+// Navidad: del 6 de diciembre (00:01) al 6 de enero (15:59), hora del lector
+(function(){var d=new Date(),m=d.getMonth(),dia=d.getDate(),min=d.getHours()*60+d.getMinutes();
+ var on=(m===11&&(dia>6||(dia===6&&min>=1)))||(m===0&&(dia<6||(dia===6&&min<=15*60+59)));
+ if(!on)return;document.documentElement.classList.add('navidad');
+ var pon=function(){[].forEach.call(document.querySelectorAll('header.head,.lite-bar,.masthead'),function(h){if(h.querySelector('.nieve-nav'))return;
+  var n=document.createElement('div'),x='';n.className='nieve-nav';n.setAttribute('aria-hidden','true');
+  for(var i=0;i<26;i++){var sz=[3,4,4,5][i%4],du=10+(i*7)%9;x+='<i style="left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
+  n.innerHTML=x;h.insertBefore(n,h.firstChild);});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}
  if(v==='completa')h.classList.remove('lite');else if(v==='lite')h.classList.add('lite');
  var sw=document.querySelector('.ver-sw');if(sw)sw.hidden=h.classList.contains('lite')||innerWidth>900;

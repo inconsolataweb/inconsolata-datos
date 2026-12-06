@@ -186,6 +186,14 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
+/* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada a\f1 o): comillas del logo en rojo y nieve fina en la cabecera */
+html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span{color:#B3121F}
+html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
+.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:0}
+.head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
+.nieve-nav i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.14),0 1px 2px rgba(22,20,15,.12);animation:incNieve linear infinite}
+@keyframes incNieve{to{transform:translate(var(--dx),520px)}}
+@media (prefers-reduced-motion:reduce){.nieve-nav i{animation:none;top:auto}}
 /* cortina de carga: hasta que la vista est\e1  montada solo se ve el logo; si algo fallase, a los 6 s se ense\f1 a lo que haya */
 html:not(.montado) body>*{visibility:hidden;animation:incVer 0s 6s forwards}
 html:not(.montado) body::before{content:'inc\bb ';position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font:italic 900 72px/1.1 'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;background:linear-gradient(90deg,#16140F 0 70%,#D1006F 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 6px;z-index:9999;pointer-events:none;animation:incFuera 0s 6s forwards}

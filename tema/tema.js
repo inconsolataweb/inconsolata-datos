@@ -1821,6 +1821,15 @@ function autocompleta(cat){
 [].forEach.call(document.querySelectorAll('.srch'),function(f){f.addEventListener('submit',function(){var v=f.querySelector('input').value.trim();location.href='/buscador'+(v?'#q='+encodeURIComponent(v):'');});});
 })();
 
+// Navidad: del 6 de diciembre (00:01) al 6 de enero (15:59), hora del lector
+(function(){var d=new Date(),m=d.getMonth(),dia=d.getDate(),min=d.getHours()*60+d.getMinutes();
+ var on=(m===11&&(dia>6||(dia===6&&min>=1)))||(m===0&&(dia<6||(dia===6&&min<=15*60+59)));
+ if(!on)return;document.documentElement.classList.add('navidad');
+ var pon=function(){[].forEach.call(document.querySelectorAll('header.head,.lite-bar,.masthead'),function(h){if(h.querySelector('.nieve-nav'))return;
+  var n=document.createElement('div'),x='';n.className='nieve-nav';n.setAttribute('aria-hidden','true');
+  for(var i=0;i<26;i++){var sz=[3,4,4,5][i%4],du=10+(i*7)%9;x+='<i style="left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
+  n.innerHTML=x;h.insertBefore(n,h.firstChild);});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}
  if(v==='completa')h.classList.remove('lite');else if(v==='lite')h.classList.add('lite');
  var sw=document.querySelector('.ver-sw');if(sw)sw.hidden=h.classList.contains('lite')||innerWidth>900;
