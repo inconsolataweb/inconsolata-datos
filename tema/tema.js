@@ -1825,12 +1825,44 @@ function autocompleta(cat){
 (function(){var d=new Date(),m=d.getMonth(),dia=d.getDate(),min=d.getHours()*60+d.getMinutes();
  var on=(m===11&&(dia>6||(dia===6&&min>=1)))||(m===0&&(dia<6||(dia===6&&min<=15*60+59)));
  if(!on)return;document.documentElement.classList.add('navidad');
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,DPR=Math.min(2,window.devicePixelRatio||1),COL=2,M=[],vivo=true;
+ var ruido=function(k){var v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v);};
+ var suave=function(j,n){var a=n*0.11,b=n*0.037;return 0.72+0.16*Math.sin(j*0.045+a)+0.12*Math.sin(j*0.13+b);};
+ var copo=function(e,arriba){var g=ruido(Math.random()*999)<0.12,r=g?4+Math.random()*2.5:1.6+Math.random()*2.6;
+  return {x:Math.random()*e.w,y:arriba?-8-Math.random()*e.h*0.3:Math.random()*e.h,r:r,vy:(0.28+r*0.13)*(0.8+Math.random()*0.4),fa:Math.random()*6.3,am:0.25+Math.random()*0.6,op:0.8+Math.random()*0.2};};
+ var medir=function(e){var w=e.h0.clientWidth,h=e.h0.clientHeight;if(w===e.w&&h===e.h)return;
+  var viejo=e.H,nc=Math.ceil(w/COL)+1,H=new Float32Array(nc);
+  if(viejo&&viejo.length>1)for(var k=0;k<nc;k++)H[k]=viejo[Math.min(viejo.length-1,Math.round(k*(viejo.length-1)/(nc-1)))];
+  e.w=w;e.h=h;e.H=H;e.cap=new Float32Array(nc);for(var k2=0;k2<nc;k2++)e.cap[k2]=e.tope*suave(k2,e.sem);
+  e.c.width=Math.max(1,Math.round(w*DPR));e.c.height=Math.max(1,Math.round(h*DPR));e.c.style.width=w+'px';e.c.style.height=h+'px';
+  var n=Math.max(22,Math.min(260,Math.round(w*h/1500)));e.F=[];for(var q=0;q<n;q++)e.F.push(copo(e,false));};
+ var posar=function(e,f){var H=e.H,c0=Math.round(f.x/COL),rad=Math.max(2,Math.round(f.r*1.6/COL)),a=f.r*2.6;
+  for(var k=-rad;k<=rad;k++){var j=c0+k;if(j<0||j>=H.length)continue;var lib=1-H[j]/e.cap[j];if(lib<=0)continue;H[j]+=a*lib*0.5*(1+Math.cos(Math.PI*k/(rad+1)));}
+  for(var it=0;it<2;it++)for(var j2=Math.max(0,c0-rad-6);j2<Math.min(H.length-1,c0+rad+6);j2++){var d=H[j2]-H[j2+1];if(d>0.7){H[j2]-=d*0.3;H[j2+1]+=d*0.3;}else if(d<-0.7){H[j2]+=-d*0.3;H[j2+1]-=-d*0.3;}}};
+ var alisar=function(H){var p=H[0];for(var j=1;j<H.length-1;j++){var c=H[j];H[j]=(p+2*c+H[j+1])/4;p=c;}};
+ var pintar=function(e){var x=e.x,w=e.w,h=e.h,H=e.H;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,w,h);
+  for(var i=0;i<e.F.length;i++){var f=e.F[i];x.globalAlpha=f.op;x.beginPath();x.arc(f.x,f.y,f.r,0,6.2832);x.fillStyle='#fff';x.fill();x.lineWidth=0.8;x.strokeStyle='rgba(22,20,15,.38)';x.stroke();}
+  x.globalAlpha=1;x.beginPath();x.moveTo(0,h);for(var j=0;j<H.length;j++)x.lineTo(j*COL,h-H[j]);x.lineTo(w,h);x.closePath();
+  var gr=x.createLinearGradient(0,h-e.tope,0,h);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#eef1f4');x.fillStyle=gr;x.fill();
+  x.beginPath();for(var j3=0;j3<H.length;j3++){var yy=h-H[j3];if(j3)x.lineTo(j3*COL,yy);else x.moveTo(0,yy);}x.lineWidth=1;x.strokeStyle='rgba(22,20,15,.3)';x.stroke();};
+ var paso=function(e,t){if(!e.w||e.h<20||!e.ve)return;var H=e.H,h=e.h;
+  for(var i=0;i<e.F.length;i++){var f=e.F[i];f.y+=f.vy;f.x+=Math.sin(t*0.0011+f.fa)*f.am*0.35+0.06;if(f.x<-6)f.x+=e.w+12;else if(f.x>e.w+6)f.x-=e.w+12;
+   var j=Math.max(0,Math.min(H.length-1,Math.round(f.x/COL)));if(f.y+f.r*0.6>=h-H[j]){posar(e,f);e.F[i]=copo(e,true);}}
+  if(++e.k%12===0)alisar(H);pintar(e);};
+ var guardar=function(){M.forEach(function(e){if(!e.H)return;var v=[],n=80;for(var k=0;k<n;k++){var j=Math.round(k*(e.H.length-1)/(n-1));v.push(Math.round(100*e.H[j]/e.cap[j]));}
+  try{sessionStorage.setItem('inc-nieve-'+e.tipo,v.join(','));}catch(_){}});};
+ var cargar=function(e){var s=null;try{s=sessionStorage.getItem('inc-nieve-'+e.tipo);}catch(_){}
+  var v=s?s.split(',').map(Number):null,H=e.H;for(var j=0;j<H.length;j++){var fr=v?v[Math.round(j*(v.length-1)/(H.length-1))]/100:(RM?0.6:0.3);H[j]=Math.max(0,Math.min(1,fr||0))*e.cap[j];}};
  var pon=function(){[].forEach.call(document.querySelectorAll('header.head,.lite-bar,.masthead'),function(h){if(h.querySelector('.nieve-nav'))return;
-  var n=document.createElement('div'),x='';n.className='nieve-nav';n.setAttribute('aria-hidden','true');
-  var N=h.classList.contains('masthead')?90:(h.classList.contains('lite-bar')?28:50),alto=Math.max(h.offsetHeight,40)+20,lento=alto<200?alto/200:1;n.style.setProperty('--dy',alto+'px');
-  for(var i=0;i<N;i++){var sz=[4,5,6,7,5][i%5],du=Math.max(3,(8+(i*7)%8)*lento);x+='<i style="left:'+((i*37+i*i*3)%100)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+((i%2?1:-1)*(6+i%10))+'px;animation-duration:'+du+'s;animation-delay:'+(-((i*1.7)%du))+'s;'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'top:'+((i*29)%90)+'%;':'')+'"></i>';}
-  n.innerHTML=x;h.insertBefore(n,h.firstChild);});};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
+  var n=document.createElement('div');n.className='nieve-nav';n.setAttribute('aria-hidden','true');var c=document.createElement('canvas');n.appendChild(c);h.insertBefore(n,h.firstChild);
+  var tipo=h.classList.contains('masthead')?'portada':(h.classList.contains('lite-bar')?'movil':'pagina');
+  var e={h0:h,c:c,x:c.getContext('2d'),tipo:tipo,tope:tipo==='portada'?28:(tipo==='movil'?11:17),sem:tipo.length*7.3,ve:true,k:0};if(!e.x)return;
+  medir(e);cargar(e);M.push(e);if(window.IntersectionObserver)new IntersectionObserver(function(z){e.ve=z[0].isIntersecting;}).observe(h);
+  if(RM&&e.w)pintar(e);});};
+ var cuadro=0,bucle=function(t){if(!vivo)return;if(!document.hidden){cuadro++;M.forEach(function(e){if(cuadro%45===0)medir(e);paso(e,t);});if(cuadro%300===0)guardar();}requestAnimationFrame(bucle);};
+ var arranca=function(){pon();if(!RM)requestAnimationFrame(bucle);};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+ setTimeout(pon,1500);addEventListener('pagehide',guardar);document.addEventListener('visibilitychange',function(){if(document.hidden)guardar();});})();
 (function(){var h=document.documentElement,v=null;try{v=localStorage.getItem('inc-version');}catch(e){}
  if(v==='completa')h.classList.remove('lite');else if(v==='lite')h.classList.add('lite');
  var sw=document.querySelector('.ver-sw');if(sw)sw.hidden=h.classList.contains('lite')||innerWidth>900;
