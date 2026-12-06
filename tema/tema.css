@@ -186,10 +186,10 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
-/* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada a\f1 o): comillas del logo en rojo y nieve en la cabecera que se acumula, desde cero y con el tiempo, sobre el logo y el filete inferior */
+/* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada a\f1 o): comillas del logo en rojo y nieve en la cabecera que se acumula, desde cero y con el tiempo, sobre el filete inferior hasta ir tap\e1 ndolo todo */
 html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span,html.navidad .mast .reg.q,html.navidad .mini-q{color:#B3121F!important}
 html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
-.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:3}
+.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:40}
 .head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
 .nieve-nav canvas{position:absolute;left:0;top:0;display:block}
 /* cortina de carga: hasta que la vista est\e1  montada solo se ve el logo; si algo fallase, a los 6 s se ense\f1 a lo que haya */
