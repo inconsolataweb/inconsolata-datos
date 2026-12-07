@@ -38,9 +38,10 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
 TCSS = """
 /* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada año): comillas del logo en rojo y nieve en la cabecera que se acumula, desde cero y con el tiempo, sobre el filete inferior hasta ir tapándolo todo */
 html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span,html.navidad .mast .reg.q,html.navidad .mini-q{color:#B3121F!important}
-html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative;overflow:hidden}
-.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:40}
+html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative}
+.nieve-nav{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .head>*:not(.nieve-nav),.lite-bar>*:not(.nieve-nav),.masthead>*:not(.nieve-nav){position:relative;z-index:1}
+html.navidad .head>*:not(.nieve-nav):hover,html.navidad .head>*:not(.nieve-nav):focus-within,html.navidad .lite-bar>*:not(.nieve-nav):hover,html.navidad .lite-bar>*:not(.nieve-nav):focus-within,html.navidad .masthead>*:not(.nieve-nav):hover,html.navidad .masthead>*:not(.nieve-nav):focus-within{z-index:41}
 .nieve-nav canvas{position:absolute;left:0;top:0;display:block}
 /* cortina de carga: hasta que la vista está montada solo se ve el logo; si algo fallase, a los 6 s se enseña lo que haya */
 html:not(.montado) body>*{visibility:hidden;animation:incVer 0s 6s forwards}
