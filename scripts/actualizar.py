@@ -349,6 +349,8 @@ def clasificar(p):
         # los cuerpos largos se cortan en el registro: también párrafo a párrafo
         for k_, para_ in enumerate(re.findall(r'<(?:p|li|h\d)[^>]*>(.*?)</(?:p|li|h\d)>', cuerpo, re.S)):
             print('DEPURA_P', k_, txt(para_)[:600])
+        for k_ in range(0, min(len(cuerpo), 12000), 400):
+            print('DEPURA_H', k_, cuerpo[k_:k_ + 400].replace('\n', ' '))
     # piezas con tipo y etiquetas delante: «cartografía | elecciones 29-N, encuestas | Trabajo: … | Autor: … | Medio: …»
     tipos_pz, etq_pz = [], []
     for para in re.findall(r'<p>(.*?)</p>', cuerpo, re.S):
