@@ -1648,7 +1648,11 @@ function post(art,meta,cat,medido){
   var p=document.createElement('p');p.innerHTML='\u00bb '+it.join('; ')+(cola?'. '+cola:'');
   l.replaceWith(p);hazFuente(p);});
  // la misma l\u00ednea de datos en un p\u00e1rrafo suelto (\u00abinfograf\u00eda | tema | Autor: \u2026\u00bb): tampoco es texto del post; lo que dice ya est\u00e1 en la ficha
- [].forEach.call(body.querySelectorAll('p'),function(p){var t=p.textContent.replace(/\xa0/g,' ').trim();if(t.length<260&&!p.querySelector('img,a')&&!/^\u00bb/.test(t)&&/\|\s*Autor(a|es|as)?\s*:/i.test(t))p.remove();});
+ // (tambi\u00e9n varias seguidas en un p\u00e1rrafo con saltos de l\u00ednea, y sin \u00abAutor:\u00bb: \u00abgr\u00e1fico | motor y ciclismo | El Pa\u00eds\u00bb)
+ var esDato=function(l){var g=l.split('|').map(function(x){return x.trim();});return g.length>=3&&l.length<260&&g.every(function(x){return x&&x.length<90;})&&(/\bAutor(a|es|as)?\s*:/i.test(l)||/^[a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1 ]{3,30}$/i.test(g[0]));};
+ [].forEach.call(body.querySelectorAll('p'),function(p){if(p.querySelector('img,a'))return;var t=p.textContent.replace(/\xa0/g,' ').trim();if(!t||/^\u00bb/.test(t))return;
+  var ls=p.innerHTML.split(/<br\s*\/?>/i).map(function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\xa0/g,' ').trim();}).filter(Boolean);
+  if(ls.length&&ls.every(esDato))p.remove();});
  [].forEach.call(body.querySelectorAll('p'),function(p){if(/^[\s\xa0]*\u00bb/.test(p.textContent)&&!p.closest('.fuente'))hazFuente(p);});
  if(!body.querySelector('.fuente')&&s!=='m'&&s!=='x'){
   var ps=[].filter.call(body.querySelectorAll('p'),function(p){return !p.querySelector('img');});

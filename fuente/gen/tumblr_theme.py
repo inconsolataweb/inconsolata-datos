@@ -592,7 +592,11 @@ function post(art,meta,cat,medido){
   var p=document.createElement('p');p.innerHTML='» '+it.join('; ')+(cola?'. '+cola:'');
   l.replaceWith(p);hazFuente(p);});
  // la misma línea de datos en un párrafo suelto («infografía | tema | Autor: …»): tampoco es texto del post; lo que dice ya está en la ficha
- [].forEach.call(body.querySelectorAll('p'),function(p){var t=p.textContent.replace(/\xa0/g,' ').trim();if(t.length<260&&!p.querySelector('img,a')&&!/^»/.test(t)&&/\|\s*Autor(a|es|as)?\s*:/i.test(t))p.remove();});
+ // (también varias seguidas en un párrafo con saltos de línea, y sin «Autor:»: «gráfico | motor y ciclismo | El País»)
+ var esDato=function(l){var g=l.split('|').map(function(x){return x.trim();});return g.length>=3&&l.length<260&&g.every(function(x){return x&&x.length<90;})&&(/\bAutor(a|es|as)?\s*:/i.test(l)||/^[a-záéíóúüñ ]{3,30}$/i.test(g[0]));};
+ [].forEach.call(body.querySelectorAll('p'),function(p){if(p.querySelector('img,a'))return;var t=p.textContent.replace(/\xa0/g,' ').trim();if(!t||/^»/.test(t))return;
+  var ls=p.innerHTML.split(/<br\s*\/?>/i).map(function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\xa0/g,' ').trim();}).filter(Boolean);
+  if(ls.length&&ls.every(esDato))p.remove();});
  [].forEach.call(body.querySelectorAll('p'),function(p){if(/^[\s\xa0]*»/.test(p.textContent)&&!p.closest('.fuente'))hazFuente(p);});
  if(!body.querySelector('.fuente')&&s!=='m'&&s!=='x'){
   var ps=[].filter.call(body.querySelectorAll('p'),function(p){return !p.querySelector('img');});

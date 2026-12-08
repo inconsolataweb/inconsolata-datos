@@ -412,9 +412,11 @@ def clasificar(p):
     for n in (AJ.get(str(p['id'])) or {}).get('autores') or []:
         autores.add(ALIAS['autores'].get(nz(n), n))
     pajar = ' ' + nz(texto) + ' '
-    for k, n in CONOCIDOS.items():
-        if len(k) > 8 and ' ' in k and (' ' + k + ' ') in pajar:
-            autores.add(n)
+    # «a fernandez» no vale si está dentro de otro nombre que también aparece («miguel a fernandez»)
+    vistos = [k for k in CONOCIDOS if len(k) > 8 and ' ' in k and (' ' + k + ' ') in pajar]
+    for k in vistos:
+        if not any(k != o and (' ' + k + ' ') in (' ' + o + ' ') and (' ' + o + ' ') in pajar for o in ALIAS['autores']):
+            autores.add(CONOCIDOS[k])
     # temas
     textos = [i[0] for i in items] if sec in ('muchomas', 'extra') else [titulo_raw + ' ' + texto]
     temas = {r['tema'] for r in REGLAS if (r['tg'] and any(r['tg'].match(t) for t in tl)) or any(r['kw'].search(x) for x in textos)}
