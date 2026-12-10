@@ -907,7 +907,11 @@ def escribir_portada(idx, frames, webs=None):
         ims = [q['im'] for q in posts if i in q['h'] and q['im'] and q['s'] not in ('m', 'x')][:3]
         vit.append([i, t['n'], t['p'], t.get('b', ''), ims, t.get('x', '')])
     out['temas'] = vit
-    out['esp'] = [[e['titulo'], e['slug'], e.get('tema', ''), len(e['posts']), e.get('hasta', ''), e.get('padre', ''), e.get('cap_de', '')] for e in ESP]
+    # [7]: imagen del post más reciente del propio especial (no la del tema en general)
+    def im_esp(e):
+        ids = set(e['posts'])
+        return next((q['im'] for q in posts if q['i'] in ids and q['im'] and q['s'] not in ('m', 'x')), '')
+    out['esp'] = [[e['titulo'], e['slug'], e.get('tema', ''), len(e['posts']), e.get('hasta', ''), e.get('padre', ''), e.get('cap_de', ''), im_esp(e)] for e in ESP]
     # medios: los del año en curso (y los de siempre para el desplegable)
     y = str(datetime.now(timezone.utc).year)
     cy = Counter(i for q in posts if (q.get('f') or q['d']).startswith(y) for i in q['m'])
