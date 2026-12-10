@@ -186,6 +186,35 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
+/* galer\ed a de portadas de una serie anual (p. ej. Personaje del a\f1 o de Time) */
+.gal-poy{--tr:#E4002B;padding:8px 0 64px}
+.gp-hd{border-top:2px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 24px;margin-bottom:28px}
+.gp-k{grid-column:1/-1;color:var(--muted)}
+.gp-hd h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:.95;letter-spacing:-.01em}
+.gp-hd h2 i{color:var(--tr)}
+.gp-r{color:var(--muted);white-space:nowrap;padding-bottom:6px}
+.gp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 22px;grid-auto-flow:dense}
+.gp-it a{display:block;color:inherit;text-decoration:none;position:relative}
+.gp-c{display:block;position:relative;aspect-ratio:.76;background:var(--ink);border:6px solid var(--tr);box-shadow:0 1px 0 rgba(22,20,15,.2),0 10px 22px -12px rgba(22,20,15,.55);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.gp-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gp-y{display:block;font-size:40px;line-height:.9;font-weight:900;margin:-24px 0 0 -6px;position:relative;z-index:1;color:var(--ink);text-shadow:3px 0 0 var(--paper),-3px 0 0 var(--paper),0 3px 0 var(--paper),0 -3px 0 var(--paper),2px 2px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper)}
+.gp-n{display:block;font-weight:700;font-size:15px;line-height:1.2;margin-top:6px}
+.gp-otra{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 6px}
+.gp-it a:hover .gp-c,.gp-it a:focus-visible .gp-c{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 1px 0 rgba(22,20,15,.2),0 22px 30px -14px rgba(22,20,15,.6)}
+.gp-it a:hover .gp-c img{transform:scale(1.05)}
+.gp-it a:hover .gp-n{text-decoration:underline;text-decoration-color:var(--tr);text-decoration-thickness:2px;text-underline-offset:3px}
+.gp-it.cur{grid-column:span 2;grid-row:span 2}
+.gp-it.cur .gp-c{border-width:9px}
+.gp-it.cur .gp-y{font-size:84px;margin-top:-46px}
+.gp-it.cur .gp-n{font-size:22px;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900}
+.gp-este{position:absolute;top:-12px;left:-10px;z-index:2;background:var(--yellow);color:var(--ink);padding:6px 9px;font-size:12px;transform:rotate(-3deg);box-shadow:2px 2px 0 var(--ink)}
+.gp-it.cur a{cursor:default}
+.gp-anim .gp-it{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.gp-anim .gp-it.vis{opacity:1;transform:none}
+@media (max-width:640px){.gp-hd{grid-template-columns:1fr}.gp-r{padding:0}.gp-grid{grid-template-columns:repeat(3,1fr);gap:26px 12px}
+ .gp-c{border-width:4px}.gp-y{font-size:28px;margin-top:-18px}.gp-n{font-size:12.5px}.gp-it.cur{grid-column:1/-1;grid-row:auto}
+ .gp-it.cur a{display:grid;grid-template-columns:52% 1fr;gap:0 14px;align-items:end}.gp-it.cur .gp-c{grid-row:1/4}.gp-it.cur .gp-y{font-size:56px;margin:0}.gp-it.cur .gp-n{font-size:19px}}
+
 /* Navidad (del 6 de diciembre a las 00:01 al 6 de enero a las 15:59, cada a\f1 o): comillas del logo en rojo y nieve en la cabecera que se acumula, desde cero y con el tiempo, sobre el filete inferior hasta ir tap\e1 ndolo todo */
 html.navidad .brand span,html.navidad .mh-brand span,html.navidad .lb-brand span,html.navidad .mast .reg.q,html.navidad .mini-q{color:#B3121F!important}
 html.navidad .head,html.navidad .lite-bar,html.navidad .masthead{position:relative}

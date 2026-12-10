@@ -214,6 +214,40 @@ function serieHTML(sr){
   '<span class="ls">'+r.ls.map(function(l){return '<a href="'+esc(l.h)+'"'+(l.cur?' class="cur"':'')+'>'+esc(l.t)+'</a>';}).join('')+'</span></div>';}).join('')+'</section>';
 }
 
+// ---------- galer\u00eda de portadas para la retah\u00edla de una serie anual (activada por post en ajustes: \u00abgaleria\u00bb)
+// {"galeria": {"titulo": "Personaje del a\u00f1o", "de": "Time", "actual": "Dario Amodei"}}: cada enlace \u00abNombre (a\u00f1o)\u00bb pasa a ser su portada,
+// con la del propio post delante, m\u00e1s grande. Las portadas salen de la imagen principal de cada post (archivo).
+function galeriaHTML(sr,id,G,d){
+ var it=[];sr.rows.forEach(function(r){r.ls.forEach(function(l){var m=l.t.match(/^(.*?)\s*\((\d{4})\)\s*$/),k=(l.h.match(/\/post\/(\d+)/)||[])[1];
+  it.push({n:m?m[1]:l.t,y:m?m[2]:r.y,h:l.h.replace(/^https?:\/\/(www\.)?inconsolata\.com/,''),k:k});});});
+ var ya=it.some(function(x){return x.k===id;});
+ if(!ya&&G.actual)it.push({n:G.actual,y:String(G.a\u00f1o||(d||'').slice(0,4)),h:'#',k:id,cur:true});
+ it.forEach(function(x){if(x.k===id)x.cur=true;});
+ it.sort(function(a,b){return (b.cur?1:0)-(a.cur?1:0)||(+b.y)-(+a.y);});
+ var cuenta={};it.forEach(function(x){var q=x.n.toLowerCase();cuenta[q]=(cuenta[q]||[]).concat(x.y);});
+ var ys=it.map(function(x){return +x.y;}).filter(Boolean),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+ var card=function(x,i){var otra=(cuenta[x.n.toLowerCase()]||[]).filter(function(y){return y!==x.y;});
+  return '<li class="gp-it'+(x.cur?' cur':'')+'" style="--i:'+i+'"><a href="'+esc(x.h)+'"'+(x.cur?' aria-current="page"':'')+' data-k="'+esc(x.k||'')+'">'+
+   '<span class="gp-c"></span>'+
+   (x.cur?'<span class="gp-este caps">Este a\u00f1o \u00bb</span>':'')+
+   '<span class="gp-y soft">'+esc(x.y)+'</span><span class="gp-n">'+esc(x.n)+'</span>'+
+   (otra.length?'<span class="gp-otra caps">Tambi\u00e9n en '+otra.sort().join(' y ')+'</span>':'')+'</a></li>';};
+ return '<section class="gal-poy" aria-label="'+esc((G.titulo||sr.label)+(G.de?' de '+G.de:''))+'"><header class="gp-hd">'+
+  '<span class="gp-k caps">'+esc(sr.label)+' \u00bb</span><h2 class="soft">'+esc(G.titulo||sr.label)+(G.de?' <i>de '+esc(G.de)+'</i>':'')+'</h2>'+
+  '<span class="gp-r caps">'+y0+' \u2013 '+y1+' \u00b7 '+it.length+' portadas</span></header><ol class="gp-grid">'+it.map(card).join('')+'</ol></section>';
+}
+function galeriaPortadas(el,id){
+ var cur=el.querySelector('.gp-it.cur .gp-c'),mi=document.querySelector('.visual img');
+ get('archivo').then(function(A){var P={};A.posts.forEach(function(p){P[p.i]=p;});
+  [].forEach.call(el.querySelectorAll('.gp-it a'),function(a){var p=P[a.dataset.k],src=p&&p.im;if(!src&&a.dataset.k===id&&mi)src=mi.src;if(!src)return;
+   var c=a.querySelector('.gp-c');if(c.querySelector('img'))return;c.insertAdjacentHTML('beforeend','<img loading="lazy" src="'+esc(src)+'" alt="Portada de '+esc(a.querySelector('.gp-n').textContent)+' ('+esc(a.querySelector('.gp-y').textContent)+')" onerror="this.remove()">');});
+ }).catch(function(){});
+ if(cur&&mi)cur.insertAdjacentHTML('beforeend','<img src="'+esc(mi.src)+'" alt="Portada de '+esc((el.querySelector('.gp-it.cur .gp-n')||{}).textContent||'')+'">');
+ if(window.IntersectionObserver&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.classList.add('gp-anim');
+  var io=new IntersectionObserver(function(z){z.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  [].forEach.call(el.querySelectorAll('.gp-it'),function(li){io.observe(li);});}
+}
+
 // ---------- mucho m\u00e1s
 function vMM(o){
  document.body.classList.add('v-mm');
@@ -1746,7 +1780,8 @@ function post(art,meta,cat,medido){
  var lgs=meds.filter(function(m){return m.logo;});
  var logo=lgs.length?'<div class="m-id'+(lgs.length>1?' multi':'')+(lgs.length>4?' mucho':'')+'">'+lgs.map(function(m){return '<a href="'+fichaMedio(m)+'" aria-label="Ficha de '+esc(m.n)+'"><img class="m-logo" src="'+m.logo+'" alt="Logo de '+esc(m.n)+'" onerror="var d=this.closest(\'.m-id\');this.parentNode.remove();if(d&&!d.querySelector(\'img\'))d.remove()"></a>';}).join('')+'</div>':'';
  art.querySelector('.ficha').innerHTML='<span class="tape" aria-hidden="true"></span><span class="caps">Ficha \u00bb</span>'+logo+'<dl>'+dl+'</dl>'+tm+(esp?'<div class="temas esps"><a class="esp" href="/especiales#'+esc(esp.slug)+'">'+(ESPI[esp.slug]?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#'+ESPI[esp.slug]+'"/></svg>':'')+esc(esp.n)+'</a></div>':'');
- if(sr)lay.insertAdjacentHTML('afterend',serieHTML(sr));
+ if(sr&&AJ[id]&&AJ[id].galeria){lay.insertAdjacentHTML('afterend',galeriaHTML(sr,id,AJ[id].galeria,d));var gpe=lay.nextElementSibling;if(gpe&&gpe.classList.contains('gal-poy'))galeriaPortadas(gpe,id);}
+ else if(sr)lay.insertAdjacentHTML('afterend',serieHTML(sr));
  if(lb.length&&window.initLB)initLB(lb);
 }
 
