@@ -1114,35 +1114,73 @@ function novPag(A,cat){var L=((A&&A.ligeros)||[]).slice().sort(function(a,b){ret
  if(L[0])ls('inc-novedades-visto',L[0].f||'');
  return {html:html,init:function(){}};}
 
-// ---------- mucho m\u00e1s: las entregas de la secci\u00f3n, de la m\u00e1s reciente a la m\u00e1s antigua (filtro por a\u00f1o en el hash)
+// ---------- mucho m\u00e1s: cifras, gr\u00e1fico de trabajos por entrega, medios m\u00e1s presentes y todas las entregas (filtro por a\u00f1o en el hash)
 function romAnum(r){var v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},n=0;r=(r||'').toUpperCase();for(var i=0;i<r.length;i++){var a=v[r[i]]||0,b=v[r[i+1]]||0;n+=a<b?-a:a;}return n;}
 function muchoPag(A,cat){
  document.title='Mucho m\u00e1s \u00b7 inconsolata\u00bb';
  var L=A.posts.filter(function(p){return p.s==='m';}).sort(function(a,b){return b.d.localeCompare(a.d);});
  var nm=function(p){return (p.t.match(/semana\s+([IVXLCDM]+)(?![A-Za-z\u00c1\u00c9\u00cd\u00d3\u00da\u00e1\u00e9\u00ed\u00f3\u00fa\u00d1\u00f1])/i)||[])[1]||'';};
- var med=function(p,k){var ns=(p.m||[]).map(function(i){return (A.medios[i]||{}).n;}).filter(Boolean);return ns.length>k?ns.slice(0,k).join(', ')+' y '+(ns.length-k)+' m\u00e1s':ns.join(', ').replace(/, ([^,]*)$/,' y $1');};
+ var nt=function(p){return (p.pz&&p.pz.length)||+p.n||0;};
+ var mn=function(i){return (A.medios[i]||{}).n;};
+ var med=function(p,k){var ns=(p.m||[]).map(mn).filter(Boolean);return ns.length>k?ns.slice(0,k).join(', ')+' y '+(ns.length-k)+' m\u00e1s':ns.join(', ').replace(/, ([^,]*)$/,' y $1');};
  var fecha=function(d){return (+d.slice(8))+' '+MES3[+d.slice(5,7)-1]+' '+d.slice(0,4);};
- var trab=function(p){var n=(p.pz&&p.pz.length)||+p.n||0;return n?n+' trabajo'+(n===1?'':'s'):'';};
+ var trab=function(p){var n=nt(p);return n?n+' trabajo'+(n===1?'':'s'):'';};
+ var mil=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
  var anios=[];L.forEach(function(p){var y=p.d.slice(0,4);if(anios.indexOf(y)<0)anios.push(y);});
+ var C=L.slice().reverse(),tot=0,rec=C[0],MS={},cuenta={};
+ C.forEach(function(p){var n=nt(p);tot+=n;if(n>nt(rec))rec=p;(p.m||[]).forEach(function(i){var x=mn(i);if(x)cuenta[x]=(cuenta[x]||0)+1;});});
+ var nMed=Object.keys(cuenta).length,AV={};(cat.medios||[]).forEach(function(m){AV[m.n]=m;});
+ // gr\u00e1fico: una barra por entrega, por orden; la media de cada a\u00f1o como escal\u00f3n
+ var W=1000,H=230,T=16,B=36,bw=W/C.length,mx=Math.max.apply(null,C.map(nt))||1,yy=function(v){return H-B-(H-B-T)*v/mx;};
+ var bars='',ys='',med_y='',xl='';
+ var porA={};C.forEach(function(p,i){var y=p.d.slice(0,4);(porA[y]=porA[y]||{i0:i,v:[]}).v.push(nt(p));porA[y].i1=i;});
+ C.forEach(function(p,i){var n=nt(p);bars+='<rect x="'+(i*bw).toFixed(2)+'" y="'+yy(n).toFixed(1)+'" width="'+Math.max(.6,bw*.72).toFixed(2)+'" height="'+(H-B-yy(n)).toFixed(1)+'" class="'+(p===rec?'rec':(+p.d.slice(0,4))%2?'b1':'b2')+'"/>';});
+ Object.keys(porA).forEach(function(y){var a=porA[y],x0=a.i0*bw,x1=(a.i1+1)*bw,m=a.v.reduce(function(s,v){return s+v;},0)/a.v.length;
+  med_y+='<line x1="'+x0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y1="'+yy(m).toFixed(1)+'" y2="'+yy(m).toFixed(1)+'"/>';
+  ys+='<line class="sep" x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="'+(H-B)+'" y2="'+(H-B+8)+'"/>';if(x1-x0>34)xl+='<span class="'+(+y%2?'im':'pa')+'" style="left:'+((x0+x1)/2/W*100).toFixed(2)+'%">'+y+'</span>';});
+ var ri=C.indexOf(rec),rx=(ri+.36)*bw,rlx=Math.min(W-150,Math.max(150,rx));
+ var grid=[10,20,30].filter(function(v){return v<mx;}).map(function(v){return '<line class="g" x1="0" x2="'+W+'" y1="'+yy(v).toFixed(1)+'" y2="'+yy(v).toFixed(1)+'"/>';}).join(''),yl=[10,20,30].filter(function(v){return v<mx;}).map(function(v){return '<span style="top:'+(yy(v)/H*100).toFixed(2)+'%">'+v+'</span>';}).join('');
+ var svg='<div class="mmp-plot"><div class="mmp-yl" aria-hidden="true">'+yl+'</div><svg class="mmp-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Trabajos de cada entrega del mucho m\u00e1s, de 2011 a hoy. R\u00e9cord: '+nt(rec)+' trabajos el '+fecha(rec.d)+'.">'+grid+'<g class="bars">'+bars+'</g><g class="avg">'+med_y+'</g><g class="ax">'+ys+'</g>'+
+  '<line class="rl" x1="'+rx.toFixed(1)+'" x2="'+rlx.toFixed(1)+'" y1="'+(yy(nt(rec))-3).toFixed(1)+'" y2="'+(T+2)+'"/></svg><div class="mmp-x" aria-hidden="true">'+xl+'</div></div>'+
+  '<div class="mmp-rec" style="left:'+(rlx/W*100).toFixed(2)+'%"><b>R\u00e9cord: '+nt(rec)+' trabajos</b> \u00b7 '+fecha(rec.d)+'</div><div class="mmp-tip" hidden></div>';
+ var top=Object.keys(cuenta).sort(function(a,b){return cuenta[b]-cuenta[a]||a.localeCompare(b);}).slice(0,10);
+ var rank='<ol class="mmp-rank">'+top.map(function(n,k){var m=AV[n]||{},pc=Math.round(100*cuenta[n]/C.length);
+  return '<li><a href="/medios#'+esc(m.slug||'')+'"><span class="pos">'+(k+1)+'</span><span class="av">'+(m.av?'<img loading="lazy" src="'+esc(m.av)+'" alt="">':'')+'</span><span class="nm">'+esc(n)+'</span>'+
+   '<span class="bar"><i style="width:'+(100*cuenta[n]/cuenta[top[0]]).toFixed(1)+'%"></i></span><span class="v"><b>'+cuenta[n]+'</b> entregas \u00b7 '+pc+'%</span></a></li>';}).join('')+'</ol>';
  var u0=L[0],r0=u0?nm(u0):'';
  var ult=u0?'<a class="mmp-ult" href="/post/'+esc(u0.u)+'"><span class="ph">'+(u0.im?'<img src="'+esc(u0.im.replace(/\/s400x600\//,'/s1280x1920/'))+'" alt="" onerror="this.src=\''+esc(u0.im)+'\'">':'')+'</span><span class="tx">'+
   '<span class="lab">La \u00faltima entrega \u00b7 '+fecha(u0.d)+'</span><span class="num" style="--n:'+Math.max(5,(r0||'mucho m\u00e1s').length)+'">'+(r0?esc(r0.toUpperCase()):'mucho m\u00e1s')+'</span>'+(r0?'<span class="lab">Semana '+romAnum(r0)+(trab(u0)?' \u00b7 '+trab(u0):'')+'</span>':'')+
   '<span class="med">'+esc(med(u0,8))+'</span><span class="ver">Ver el mucho m\u00e1s \u00bb</span></span></a>':'';
- var card=function(p){var r=nm(p);return '<li class="mmp-it"><a href="/post/'+esc(p.u)+'"><span class="ph">'+(p.im?'<img loading="lazy" src="'+esc(p.im)+'" alt="" onerror="this.remove()">':'')+'</span>'+
-  '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romAnum(r)+' \u00b7 ':'')+fecha(p.d)+(trab(p)?' \u00b7 '+trab(p):'')+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
- var html='<div class="wrap">'+crumbs([['Archivo','/archive'],['Mucho m\u00e1s']])+'<div class="mmp-top"><div><h1 class="soft">Mucho <em>m\u00e1s</em></h1><p>La semana en infograf\u00edas: cada s\u00e1bado, lo mejor del periodismo visual de los \u00faltimos siete d\u00edas. Aqu\u00ed est\u00e1n todas las entregas, de la m\u00e1s reciente a la m\u00e1s antigua.</p></div>'+
-  '<div class="mmp-cifras"><div><b>'+L.length+'</b><span>entregas</span></div><div><b>'+anios.length+'</b><span>a\u00f1os</span></div></div></div>'+
+ var card=function(p){var r=nm(p),n=nt(p);return '<li class="mmp-it"><a href="/post/'+esc(p.u)+'"><span class="ph">'+(p.im?'<img loading="lazy" src="'+esc(p.im)+'" alt="" onerror="this.remove()">':'')+(n?'<span class="cnt"><b>'+n+'</b>trabajos</span>':'')+'</span>'+
+  '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romAnum(r)+' \u00b7 ':'')+fecha(p.d)+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
+ var html='<div class="mmp-band"><div class="wrap">'+crumbs([['Archivo','/archive'],['Mucho m\u00e1s']])+'<div class="mmp-top"><div><span class="caps mmp-k">La semana en infograf\u00edas</span><h1 class="soft">mucho m\u00e1s<i>\u00bb</i></h1>'+
+  '<p>Cada fin de semana, lo mejor del periodismo visual de los \u00faltimos siete d\u00edas. Desde noviembre de 2011, sin faltar a la cita.</p></div>'+
+  '<div class="mmp-cifras"><div><b>'+mil(L.length)+'</b><span>entregas</span></div><div><b>'+mil(tot)+'</b><span>trabajos</span></div><div><b>'+mil(nMed)+'</b><span>medios</span></div><div><b>'+(tot/C.length).toFixed(1).replace('.',',')+'</b><span>trabajos por entrega</span></div></div></div>'+
+  '<div class="mmp-roman" aria-hidden="true">'+esc((r0||'').toUpperCase())+'</div></div></div>'+
+  '<div class="wrap">'+ult+
+  '<section class="mmp-sec"><div class="mmp-h"><h2 class="soft">El pulso <em>semanal</em></h2><p>Trabajos de cada entrega, una barra por semana. La l\u00ednea marca la media de cada a\u00f1o.</p></div><div class="mmp-chart">'+svg+'</div></section>'+
+  '<section class="mmp-sec"><div class="mmp-h"><h2 class="soft">Los medios <em>de siempre</em></h2><p>Los que m\u00e1s veces han aparecido en el mucho m\u00e1s, y en qu\u00e9 parte de las entregas.</p></div>'+rank+'</section>'+
+  '<section class="mmp-sec"><div class="mmp-h"><h2 class="soft">Todas las <em>entregas</em></h2></div>'+
   '<div class="mmp-anios" role="group" aria-label="Filtrar por a\u00f1o"><button type="button" data-y="" aria-pressed="true">Todas</button>'+anios.map(function(y){return '<button type="button" data-y="'+y+'" aria-pressed="false">'+y+'</button>';}).join('')+'</div>'+
-  '<div class="mmp-cab"></div><ul class="mmp-grid"></ul><div class="mmp-mas"><button type="button" hidden>M\u00e1s entregas \u00bb</button></div></div>';
+  '<ul class="mmp-grid"></ul><div class="mmp-mas"><button type="button" hidden>M\u00e1s entregas \u00bb</button></div></section></div>';
  return {html:html,init:function(){
-  var box=document.querySelector('.v-muchomas'),g=box.querySelector('.mmp-grid'),cab=box.querySelector('.mmp-cab'),mas=box.querySelector('.mmp-mas button'),PAG=24,sel=[],n=0;
+  var box=document.querySelector('.v-muchomas'),g=box.querySelector('.mmp-grid'),mas=box.querySelector('.mmp-mas button'),PAG=24,sel=[],n=0;
   var pinta=function(){g.insertAdjacentHTML('beforeend',sel.slice(n,n+PAG).map(card).join(''));n=Math.min(sel.length,n+PAG);mas.hidden=n>=sel.length;};
-  var ve=function(){var y=decodeURIComponent(location.hash.slice(1));if(anios.indexOf(y)<0)y='';
+  var ve=function(ir){var y=decodeURIComponent(location.hash.slice(1));if(anios.indexOf(y)<0)y='';
    [].forEach.call(box.querySelectorAll('.mmp-anios button'),function(b){b.setAttribute('aria-pressed',b.dataset.y===y?'true':'false');});
-   cab.innerHTML=y?'':ult;sel=L.filter(function(p){return y?p.d.slice(0,4)===y:p!==u0;});g.innerHTML='';n=0;pinta();};
+   sel=L.filter(function(p){return y?p.d.slice(0,4)===y:p!==u0;});g.innerHTML='';n=0;pinta();if(ir&&y)box.querySelector('.mmp-anios').scrollIntoView(true);};
   box.querySelector('.mmp-anios').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-   if(b.dataset.y)location.hash=b.dataset.y;else history.replaceState(null,'',location.pathname),ve();});
-  mas.addEventListener('click',pinta);addEventListener('hashchange',ve);ve();}};}
+   if(b.dataset.y)location.hash=b.dataset.y;else{history.replaceState(null,'',location.pathname);ve();}});
+  mas.addEventListener('click',pinta);addEventListener('hashchange',function(){ve(true);});ve(false);
+  // el gr\u00e1fico: la entrega bajo el rat\u00f3n (o el dedo), con su n\u00famero, fecha y trabajos; un clic lleva al post
+  var ch=box.querySelector('.mmp-chart'),sv=ch.querySelector('svg'),tip=ch.querySelector('.mmp-tip'),cur=-1,rs=sv.querySelectorAll('.bars rect');
+  var pick=function(ev){var r=sv.getBoundingClientRect(),x=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width;var i=Math.max(0,Math.min(C.length-1,Math.floor(x*C.length)));
+   if(i!==cur){if(cur>=0)rs[cur].classList.remove('on');cur=i;rs[i].classList.add('on');var p=C[i],rr=nm(p);
+    tip.innerHTML='<b>'+(rr?esc(rr.toUpperCase()):'mucho m\u00e1s')+'</b><span>'+fecha(p.d)+'</span><span>'+trab(p)+'</span>';}
+   tip.hidden=false;var px=(i+.5)/C.length*r.width;tip.style.left=Math.max(70,Math.min(r.width-70,px))+'px';};
+  ch.addEventListener('mousemove',pick);ch.addEventListener('touchstart',pick,{passive:true});ch.addEventListener('touchmove',pick,{passive:true});
+  ch.addEventListener('mouseleave',function(){tip.hidden=true;if(cur>=0)rs[cur].classList.remove('on');cur=-1;});
+  ch.addEventListener('click',function(){if(cur>=0)location.href='/post/'+C[cur].u;});}};}
 
 // ---------- cronolog\u00eda: una tira horizontal con 15 a\u00f1os de la web
 function cronoPag(A,cat,ES,CR){
@@ -1891,6 +1929,7 @@ function autocompleta(cat){
 [].forEach.call(document.querySelectorAll('.srch'),function(f){f.addEventListener('submit',function(){var v=f.querySelector('input').value.trim();location.href='/buscador'+(v?'#q='+encodeURIComponent(v):'');});});
 })();
 
+if(typeof RUTA!=='undefined'&&RUTA&&document.body)document.body.classList.add('es-pagina');
 /* enlaces del men\u00fa a\u00f1adidos despu\u00e9s del \u00faltimo pegado del tema: se insertan desde aqu\u00ed si el HTML pegado a\u00fan no los trae */
 (function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
  var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho m\u00e1s';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};
