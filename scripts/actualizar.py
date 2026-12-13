@@ -1008,6 +1008,58 @@ def estadisticas(P):
     total['per_year'] = {y: years[y]['posts'] for y in years}
     total['trabajos_year'] = {y: years[y]['trabajos'] for y in years}
     total['medios_year'] = {y: years[y]['n_medios'] for y in years}
+    # movimientos en las clasificaciones respecto al día anterior (hora de Madrid): se guarda el último estado de cada día
+    # en datos/rangos.json y se compara con el del día previo. Puesto «de competición»: los empatados comparten puesto.
+    def puestos(rows, n=60):
+        out = {}
+        for r in rows[:n]:
+            out[str(r[2])] = 1 + sum(1 for x in rows if x[1] > r[1])
+        return out
+    def ranks(ps):
+        cm, ca, ct = Counter(), Counter(), Counter()
+        for p in ps:
+            cm.update(p['m']); ca.update(p['a']); ct.update(p['h'])
+        return {'m': puestos([[0, c, i] for i, c in cm.most_common()]), 'a': puestos([[0, c, i] for i, c in ca.most_common()]),
+                'h': puestos([[0, c, i] for i, c in ct.most_common()])}
+    ahora = {'all': ranks(P)}
+    for y in years:
+        ahora[str(y)] = ranks([p for p in P if fd(p).startswith(str(y))])
+    try:
+        from zoneinfo import ZoneInfo
+        hoy = datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
+    except Exception:
+        hoy = datetime.now(timezone.utc).date().isoformat()
+    try:
+        RG = json.load(open(D('rangos.json')))
+    except Exception:
+        RG = {}
+    if RG.get('dia') != hoy:
+        RG = {'dia': hoy, 'ayer': RG.get('hoy') or {}, 'dia_ayer': RG.get('dia', '')}
+    RG['hoy'] = ahora
+    json.dump(RG, open(D('rangos.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    def mov(blk, scope):
+        prev = RG['ayer'].get(scope) or {}
+        if not prev:
+            return
+        mv = {}
+        for key, rows in (('m', blk['medios']), ('a', blk['autores']), ('h', blk['temas'])):
+            ant, act = prev.get(key) or {}, ahora[scope][key]
+            d = {}
+            for r in rows:
+                k = str(r[2]); now = act.get(k)
+                if now is None:
+                    continue
+                before = ant.get(k)
+                if before is None:
+                    d[k] = 1 if ant else 0          # entra en la clasificación desde fuera de los 60 primeros
+                elif before != now:
+                    d[k] = before - now             # positivo: ha subido
+            mv[key] = {k: v for k, v in d.items() if v}
+        blk['mv'] = mv
+    mov(total, 'all')
+    for y in years:
+        mov(years[y], str(y))
+    total['mv_dia'] = RG.get('dia_ayer', '')
     json.dump({'total': total, 'years': years}, open(D('estadisticas.json'), 'w'), ensure_ascii=False)
 
 if __name__ == '__main__':

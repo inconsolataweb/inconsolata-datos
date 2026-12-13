@@ -1523,12 +1523,15 @@ function ico(k) { return '<svg viewBox="0 0 64 64" aria-hidden="true"><use href=
 var yb = '<button type="button" data-y="all">Todo el archivo</button>';
 for (var y = Y1; y >= 2011; y--) yb += '<button type="button" data-y="' + y + '">' + y + '</button>';
 document.getElementById('ybar').innerHTML = yb;
+var MV = {};
 function avh(key, r) { var i = key === 'm' ? r[2] : key === 'a' ? r[3] : null, c = i != null && cat0 && cat0.medios[i]; return key === 'm' || key === 'a' ? (c && c.av ? '<img class="hav" src="' + esc(c.av) + '" alt="">' : '<span class="hav"></span>') : ''; }
 function hbars(id, rows, key) {
   var mx = rows.length ? rows[0][1] : 1;
   document.getElementById(id).innerHTML = rows.map(function (r) {
     var href = BUS + key + '=' + r[2] + (Y !== 'all' ? '&y=' + Y : '');
-    return '<div class="rw" data-tip="' + esc(r[0]) + ': ' + fmt(r[1]) + ' trabajos"><a href="' + href + '" title="' + esc(r[0]) + '">' + avh(key, r) + esc(r[0]) + '</a><div class="tr"><i style="width:' + (r[1] / mx * 100) + '%"></i></div><span class="n">' + fmt(r[1]) + '</span></div>';
+    var mv = (MV[key] || {})[r[2]] || 0, w = r[1] / mx * 100;
+    var fl = mv ? '<b class="mv ' + (mv > 0 ? 'up' : 'dn') + (w < 14 ? ' fuera' : '') + '" title="' + (mv > 0 ? 'Sube ' : 'Baja ') + Math.abs(mv) + (Math.abs(mv) === 1 ? ' puesto' : ' puestos') + ' respecto a ayer"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + (mv > 0 ? 'M5 1 9.5 8.5H.5z' : 'M5 9 9.5 1.5H.5z') + '"/></svg>' + Math.abs(mv) + '</b>' : '';
+    return '<div class="rw" data-tip="' + esc(r[0]) + ': ' + fmt(r[1]) + ' trabajos' + (mv ? (mv > 0 ? ' \u00b7 sube ' : ' \u00b7 baja ') + Math.abs(mv) + (Math.abs(mv) === 1 ? ' puesto' : ' puestos') : '') + '"><a href="' + href + '" title="' + esc(r[0]) + '">' + avh(key, r) + esc(r[0]) + '</a><div class="tr"><i style="width:' + w + '%">' + fl + '</i></div><span class="n">' + fmt(r[1]) + '</span></div>';
   }).join('');
 }
 function chips(id, rows, key, unit) {
@@ -1563,6 +1566,7 @@ function render() {
   });
   document.getElementById('vb').innerHTML = h; document.getElementById('vax').innerHTML = ax;
   document.querySelectorAll('.ylbl').forEach(function (e) { e.textContent = Y === 'all' ? 'todo el archivo' : Y; });
+  MV = d.mv || {};
   hbars('hm', d.medios.slice(0, 20), 'm');
   hbars('ha', d.autores.slice(0, 15), 'a');
   hbars('ht', d.temas.filter(function (r) { var t = cat0 && cat0.temas[r[2]]; return !(t && t.x); }).slice(0, 12), 'h');
