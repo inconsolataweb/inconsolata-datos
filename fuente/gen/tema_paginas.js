@@ -1,6 +1,6 @@
 // ------------------------------------------------------------------ páginas propias
-// /buscador, /medios(#slug), /autores(#nombre), /estadisticas(#año), /especiales(#slug), /novedades, /cronologia(#año)
-var RUTA=(location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia)(?:\.html)?\/?$/)||[])[1]||'';
+// /buscador, /medios(#slug), /autores(#nombre), /estadisticas(#año), /especiales(#slug), /novedades, /cronologia(#año), /muchomas(#año)
+var RUTA=(location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(?:\.html)?\/?$/)||[])[1]||'';
 var Y1=new Date().getFullYear(),TIPOS_ORD=['info','carto','port','ilus','foto','video','publi','online'];
 var MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function fcorta(d){return +d.slice(8,10)+' '+MES3[+d.slice(5,7)-1]+' '+d.slice(0,4);}
@@ -273,6 +273,36 @@ function novPag(A,cat){var L=((A&&A.ligeros)||[]).slice().sort(function(a,b){ret
  if(L[0])ls('inc-novedades-visto',L[0].f||'');
  return {html:html,init:function(){}};}
 
+// ---------- mucho más: las entregas de la sección, de la más reciente a la más antigua (filtro por año en el hash)
+function romano(r){var v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},n=0;r=(r||'').toUpperCase();for(var i=0;i<r.length;i++){var a=v[r[i]]||0,b=v[r[i+1]]||0;n+=a<b?-a:a;}return n;}
+function muchoPag(A,cat){
+ document.title='Mucho más · inconsolata»';
+ var L=A.posts.filter(function(p){return p.s==='m';}).sort(function(a,b){return b.d.localeCompare(a.d);});
+ var nm=function(p){return (p.t.match(/semana\s+([IVXLCDM]+)(?![A-Za-zÁÉÍÓÚáéíóúÑñ])/i)||[])[1]||'';};
+ var med=function(p,k){var ns=(p.m||[]).map(function(i){return (A.medios[i]||{}).n;}).filter(Boolean);return ns.length>k?ns.slice(0,k).join(', ')+' y '+(ns.length-k)+' más':ns.join(', ').replace(/, ([^,]*)$/,' y $1');};
+ var fecha=function(d){return (+d.slice(8))+' '+MES3[+d.slice(5,7)-1]+' '+d.slice(0,4);};
+ var trab=function(p){var n=(p.pz&&p.pz.length)||+p.n||0;return n?n+' trabajo'+(n===1?'':'s'):'';};
+ var anios=[];L.forEach(function(p){var y=p.d.slice(0,4);if(anios.indexOf(y)<0)anios.push(y);});
+ var u0=L[0],r0=u0?nm(u0):'';
+ var ult=u0?'<a class="mmp-ult" href="/post/'+esc(u0.u)+'"><span class="ph">'+(u0.im?'<img src="'+esc(u0.im.replace(/\/s400x600\//,'/s1280x1920/'))+'" alt="" onerror="this.src=\''+esc(u0.im)+'\'">':'')+'</span><span class="tx">'+
+  '<span class="lab">La última entrega · '+fecha(u0.d)+'</span><span class="num" style="--n:'+Math.max(5,(r0||'mucho más').length)+'">'+(r0?esc(r0.toUpperCase()):'mucho más')+'</span>'+(r0?'<span class="lab">Semana '+romano(r0)+(trab(u0)?' · '+trab(u0):'')+'</span>':'')+
+  '<span class="med">'+esc(med(u0,8))+'</span><span class="ver">Ver el mucho más »</span></span></a>':'';
+ var card=function(p){var r=nm(p);return '<li class="mmp-it"><a href="/post/'+esc(p.u)+'"><span class="ph">'+(p.im?'<img loading="lazy" src="'+esc(p.im)+'" alt="" onerror="this.remove()">':'')+'</span>'+
+  '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romano(r)+' · ':'')+fecha(p.d)+(trab(p)?' · '+trab(p):'')+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
+ var html='<div class="wrap">'+crumbs([['Archivo','/archive'],['Mucho más']])+'<div class="mmp-top"><div><h1 class="soft">Mucho <em>más</em></h1><p>La semana en infografías: cada sábado, lo mejor del periodismo visual de los últimos siete días. Aquí están todas las entregas, de la más reciente a la más antigua.</p></div>'+
+  '<div class="mmp-cifras"><div><b>'+L.length+'</b><span>entregas</span></div><div><b>'+anios.length+'</b><span>años</span></div></div></div>'+
+  '<div class="mmp-anios" role="group" aria-label="Filtrar por año"><button type="button" data-y="" aria-pressed="true">Todas</button>'+anios.map(function(y){return '<button type="button" data-y="'+y+'" aria-pressed="false">'+y+'</button>';}).join('')+'</div>'+
+  '<div class="mmp-cab"></div><ul class="mmp-grid"></ul><div class="mmp-mas"><button type="button" hidden>Más entregas »</button></div></div>';
+ return {html:html,init:function(){
+  var box=document.querySelector('.v-muchomas'),g=box.querySelector('.mmp-grid'),cab=box.querySelector('.mmp-cab'),mas=box.querySelector('.mmp-mas button'),PAG=24,sel=[],n=0;
+  var pinta=function(){g.insertAdjacentHTML('beforeend',sel.slice(n,n+PAG).map(card).join(''));n=Math.min(sel.length,n+PAG);mas.hidden=n>=sel.length;};
+  var ve=function(){var y=decodeURIComponent(location.hash.slice(1));if(anios.indexOf(y)<0)y='';
+   [].forEach.call(box.querySelectorAll('.mmp-anios button'),function(b){b.setAttribute('aria-pressed',b.dataset.y===y?'true':'false');});
+   cab.innerHTML=y?'':ult;sel=L.filter(function(p){return y?p.d.slice(0,4)===y:p!==u0;});g.innerHTML='';n=0;pinta();};
+  box.querySelector('.mmp-anios').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+   if(b.dataset.y)location.hash=b.dataset.y;else history.replaceState(null,'',location.pathname),ve();});
+  mas.addEventListener('click',pinta);addEventListener('hashchange',ve);ve();}};}
+
 // ---------- cronología: una tira horizontal con 15 años de la web
 function cronoPag(A,cat,ES,CR){
  document.title='Cronología · inconsolata»';
@@ -378,6 +408,7 @@ function pagina(meta,cat){
  if(RUTA==='buscador'){document.title='Buscador · inconsolata»';Promise.all([get('indice'),get('archivo').catch(function(){return null;})]).then(function(r){var D=r[0];D.posts=obrasBus(D.posts,r[1]);box.innerHTML=__BUS_HTML__;buscadorPag(D);}).catch(falla);return;}
  if(RUTA==='estadisticas'){document.title='Estadísticas · inconsolata»';get('estadisticas').then(function(ST){box.innerHTML=__EST_HTML__;estadisticasPag(ST);}).catch(falla);return;}
  if(RUTA==='cronologia'){Promise.all([get('archivo'),get('especiales'),get('cronologia')]).then(function(r){pon(cronoPag(r[0],cat,r[1],r[2]));}).catch(falla);return;}
+ if(RUTA==='muchomas'){get('archivo').then(function(A){pon(muchoPag(A,cat));}).catch(falla);return;}
  if(RUTA==='novedades'){document.title='Novedades · inconsolata»';get('avisos').then(function(A){pon(novPag(A,cat));}).catch(falla);return;}
  if(RUTA==='especiales'){Promise.all([get('archivo'),get('especiales')]).then(function(r){
    function ve(){var s=hash(),x=r[1].find(function(e){return e.slug===s;});pon(x?espPag(r[0],cat,r[1],x):espIdx(r[1],cat));if(!x)document.title='Especiales · inconsolata»';scrollTo(0,0);}

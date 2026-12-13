@@ -42,12 +42,12 @@ for i, p in enumerate(sel):
     if i < len(sel) - 1: ctx.update({'block:NextPost': True, 'NextPost': 'post-%s.html' % sel[i+1]['id']})
     files['post-%s.html' % p['id']] = render(tpl, ctx)
 if os.environ.get('PAGINAS'):
-    for r in ('buscador', 'medios', 'autores', 'estadisticas', 'especiales', 'novedades', 'cronologia'):
+    for r in ('buscador', 'medios', 'autores', 'estadisticas', 'especiales', 'novedades', 'cronologia', 'muchomas'):
         files[r + '.html'] = render(tpl, {**base, 'block:PermalinkPage': True, 'block:Posts': [post_ctx(sel[0])]})
 with zipfile.ZipFile(out + '.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for n, h in files.items():
         nav = ("<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^=\"/\"]');if(!a)return;var h=a.getAttribute('href'),"
-               "m=h.match(/^\\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia)(#.*)?$/),p=h.match(/^\\/post\\/(\\d+)/);e.preventDefault();"
+               "m=h.match(/^\\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(#.*)?$/),p=h.match(/^\\/post\\/(\\d+)/);e.preventDefault();"
                "if(h==='/')location.href='index.html';else if(m)location.href=m[1]+'.html'+(m[2]||'');else if(p&&window.__POSTS&&__POSTS.indexOf(p[1])>=0)location.href='post-'+p[1]+'.html';"
                "else window.open('https://inconsolata.com'+h,'_blank');},true);document.addEventListener('submit',function(e){var f=e.target.closest('.srch');if(!f)return;e.preventDefault();e.stopImmediatePropagation();var v=f.querySelector('input').value.trim();location.href='buscador.html'+(v?'#q='+encodeURIComponent(v):'');},true);window.__POSTS=" + json.dumps([str(p['id']) for p in sel]) + ";</script>")
         h = h.replace('</body>', nav + '</body>', 1)

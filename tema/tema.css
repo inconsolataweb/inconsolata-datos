@@ -186,6 +186,39 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
+/* p\e1 gina /muchomas: las \fa ltimas entregas del mucho m\e1 s */
+.mmp-top{padding:20px 0 26px;display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:end;border-bottom:2px solid var(--ink)}
+.mmp-top h1{margin:0;font-size:clamp(64px,9vw,140px);line-height:.88;letter-spacing:-.03em}
+.mmp-top h1 em{color:var(--accent)}
+.mmp-top p{margin:10px 0 0;max-width:620px;font-size:18px;line-height:1.45}
+.mmp-cifras{display:flex;gap:28px;padding-bottom:8px}
+.mmp-cifras b{display:block;font-family:Fraunces,serif;font-weight:900;font-size:44px;line-height:1}
+.mmp-cifras span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.mmp-anios{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 6px}
+.mmp-anios button{font:800 12px/1 inherit;letter-spacing:.12em;padding:9px 12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:36px}
+.mmp-anios button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.mmp-ult{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin:28px 0 40px;background:var(--yellow);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);color:var(--ink);text-decoration:none}
+.mmp-ult .ph{display:block;position:relative;min-height:320px;background:var(--ink);overflow:hidden;border-right:2px solid var(--ink)}
+.mmp-ult .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mmp-ult .tx{padding:28px 30px;display:flex;flex-direction:column;gap:10px;min-width:0;container-type:inline-size}
+.mmp-ult .num{font-family:Fraunces,serif;font-weight:900;font-variation-settings:'opsz' 144;font-size:min(120px,calc(132cqw / var(--n,6)));line-height:.85;letter-spacing:-.03em;white-space:nowrap}
+.mmp-ult .lab{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.mmp-ult .med{font-size:15px;line-height:1.45}
+.mmp-ult .ver{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--yellow);padding:14px 20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.mmp-ult:hover .ver{text-decoration:underline}
+.mmp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px}
+.mmp-it a{display:block;color:inherit;text-decoration:none}
+.mmp-it .ph{display:block;position:relative;aspect-ratio:4/3;background:var(--ink);border:2px solid var(--ink);overflow:hidden;box-shadow:5px 5px 0 var(--yellow);transition:transform .25s,box-shadow .25s}
+.mmp-it .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mmp-it a:hover .ph{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--yellow)}
+.mmp-it a:hover .ph img{transform:scale(1.04)}
+.mmp-it .rom{display:block;margin-top:12px;font-family:Fraunces,serif;font-weight:900;font-size:26px;line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.mmp-it .meta{display:block;margin-top:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.mmp-it .med{display:block;margin-top:6px;font-size:14px;line-height:1.4}
+.mmp-mas{display:flex;justify-content:center;padding:40px 0 70px}
+.mmp-mas button{font:800 14px/1 inherit;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:16px 24px;cursor:pointer;min-height:48px}
+@media (max-width:760px){.mmp-top{grid-template-columns:1fr}.mmp-anios{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px;padding:16px 24px 8px;scrollbar-width:none}.mmp-anios button{flex:none}.mmp-ult{grid-template-columns:1fr}.mmp-ult .ph{min-height:220px;border-right:0;border-bottom:2px solid var(--ink)}.mmp-ult .tx{padding:20px}.mmp-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}.mmp-it .rom{font-size:19px}}
+
 /* galer\ed a de portadas de una serie anual (p. ej. Personaje del a\f1 o de Time) */
 .gal-poy{--tr:#E4002B;padding:8px 0 64px}
 .gp-hd{border-top:2px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 24px;margin-bottom:28px}
