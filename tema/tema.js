@@ -1891,6 +1891,11 @@ function autocompleta(cat){
 [].forEach.call(document.querySelectorAll('.srch'),function(f){f.addEventListener('submit',function(){var v=f.querySelector('input').value.trim();location.href='/buscador'+(v?'#q='+encodeURIComponent(v):'');});});
 })();
 
+/* enlaces del men\u00fa a\u00f1adidos despu\u00e9s del \u00faltimo pegado del tema: se insertan desde aqu\u00ed si el HTML pegado a\u00fan no los trae */
+(function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
+ var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho m\u00e1s';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
+
 // Navidad: del 6 de diciembre (00:01) al 6 de enero (15:59), hora del lector
 (function(){var d=new Date(),m=d.getMonth(),dia=d.getDate(),min=d.getHours()*60+d.getMinutes();
  var on=(m===11&&(dia>6||(dia===6&&min>=1)))||(m===0&&(dia<6||(dia===6&&min<=15*60+59)));

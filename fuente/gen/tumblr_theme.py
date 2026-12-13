@@ -900,6 +900,11 @@ except Exception:
 BIENVENIDA = BIENVENIDA.replace('__ESPV__', _ESPV)
 JS_FINAL = BIENVENIDA + JS.replace('__SYMS__', json.dumps('<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + re.sub(r'</?svg[^>]*>', '', symbols() + tema_symbols()) + '</svg>', ensure_ascii=False)).replace('__VJS__', VJS.replace('ESPIRAL', json.dumps(ESPIRAL_COLOR))).replace('__TN__', json.dumps({k: v[0] for k, v in TIPOS.items()}, ensure_ascii=False)).replace('__TS__', json.dumps([tslug(n) for n in _TEM])).replace('__PJS__', PJS).replace('__PAGJS__', PAG_JS)
 JS_FINAL += r"""
+/* enlaces del menú añadidos después del último pegado del tema: se insertan desde aquí si el HTML pegado aún no los trae */
+(function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
+ var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho más';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();setTimeout(pon,1500);})();
+
 // Navidad: del 6 de diciembre (00:01) al 6 de enero (15:59), hora del lector
 (function(){var d=new Date(),m=d.getMonth(),dia=d.getDate(),min=d.getHours()*60+d.getMinutes();
  var on=(m===11&&(dia>6||(dia===6&&min>=1)))||(m===0&&(dia<6||(dia===6&&min<=15*60+59)));
