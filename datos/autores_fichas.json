@@ -521,5 +521,17 @@
   "K. K. Rebecca Lai": {
     "genero": "autora",
     "oficio": "infografista"
+  },
+  "Emma Esser": {
+    "genero": "autora",
+    "oficio": "periodista visual",
+    "pais": "España",
+    "cc": "es",
+    "texto": "Periodista visual nacida en Luxemburgo, de padre belga y madre española. Trabajó en El Confidencial creando el contenido visual de las informaciones —infografías, mapas, ilustración y gráficos— y firma ahora en ABC."
+  },
+  "Dan Clark": {
+    "genero": "autor",
+    "oficio": "periodista visual",
+    "texto": "Periodista visual del Financial Times, dentro del equipo de historias e investigaciones visuales del diario."
   }
 }
