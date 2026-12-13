@@ -1115,7 +1115,7 @@ function novPag(A,cat){var L=((A&&A.ligeros)||[]).slice().sort(function(a,b){ret
  return {html:html,init:function(){}};}
 
 // ---------- mucho m\u00e1s: las entregas de la secci\u00f3n, de la m\u00e1s reciente a la m\u00e1s antigua (filtro por a\u00f1o en el hash)
-function romano(r){var v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},n=0;r=(r||'').toUpperCase();for(var i=0;i<r.length;i++){var a=v[r[i]]||0,b=v[r[i+1]]||0;n+=a<b?-a:a;}return n;}
+function romAnum(r){var v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},n=0;r=(r||'').toUpperCase();for(var i=0;i<r.length;i++){var a=v[r[i]]||0,b=v[r[i+1]]||0;n+=a<b?-a:a;}return n;}
 function muchoPag(A,cat){
  document.title='Mucho m\u00e1s \u00b7 inconsolata\u00bb';
  var L=A.posts.filter(function(p){return p.s==='m';}).sort(function(a,b){return b.d.localeCompare(a.d);});
@@ -1126,10 +1126,10 @@ function muchoPag(A,cat){
  var anios=[];L.forEach(function(p){var y=p.d.slice(0,4);if(anios.indexOf(y)<0)anios.push(y);});
  var u0=L[0],r0=u0?nm(u0):'';
  var ult=u0?'<a class="mmp-ult" href="/post/'+esc(u0.u)+'"><span class="ph">'+(u0.im?'<img src="'+esc(u0.im.replace(/\/s400x600\//,'/s1280x1920/'))+'" alt="" onerror="this.src=\''+esc(u0.im)+'\'">':'')+'</span><span class="tx">'+
-  '<span class="lab">La \u00faltima entrega \u00b7 '+fecha(u0.d)+'</span><span class="num" style="--n:'+Math.max(5,(r0||'mucho m\u00e1s').length)+'">'+(r0?esc(r0.toUpperCase()):'mucho m\u00e1s')+'</span>'+(r0?'<span class="lab">Semana '+romano(r0)+(trab(u0)?' \u00b7 '+trab(u0):'')+'</span>':'')+
+  '<span class="lab">La \u00faltima entrega \u00b7 '+fecha(u0.d)+'</span><span class="num" style="--n:'+Math.max(5,(r0||'mucho m\u00e1s').length)+'">'+(r0?esc(r0.toUpperCase()):'mucho m\u00e1s')+'</span>'+(r0?'<span class="lab">Semana '+romAnum(r0)+(trab(u0)?' \u00b7 '+trab(u0):'')+'</span>':'')+
   '<span class="med">'+esc(med(u0,8))+'</span><span class="ver">Ver el mucho m\u00e1s \u00bb</span></span></a>':'';
  var card=function(p){var r=nm(p);return '<li class="mmp-it"><a href="/post/'+esc(p.u)+'"><span class="ph">'+(p.im?'<img loading="lazy" src="'+esc(p.im)+'" alt="" onerror="this.remove()">':'')+'</span>'+
-  '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romano(r)+' \u00b7 ':'')+fecha(p.d)+(trab(p)?' \u00b7 '+trab(p):'')+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
+  '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romAnum(r)+' \u00b7 ':'')+fecha(p.d)+(trab(p)?' \u00b7 '+trab(p):'')+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
  var html='<div class="wrap">'+crumbs([['Archivo','/archive'],['Mucho m\u00e1s']])+'<div class="mmp-top"><div><h1 class="soft">Mucho <em>m\u00e1s</em></h1><p>La semana en infograf\u00edas: cada s\u00e1bado, lo mejor del periodismo visual de los \u00faltimos siete d\u00edas. Aqu\u00ed est\u00e1n todas las entregas, de la m\u00e1s reciente a la m\u00e1s antigua.</p></div>'+
   '<div class="mmp-cifras"><div><b>'+L.length+'</b><span>entregas</span></div><div><b>'+anios.length+'</b><span>a\u00f1os</span></div></div></div>'+
   '<div class="mmp-anios" role="group" aria-label="Filtrar por a\u00f1o"><button type="button" data-y="" aria-pressed="true">Todas</button>'+anios.map(function(y){return '<button type="button" data-y="'+y+'" aria-pressed="false">'+y+'</button>';}).join('')+'</div>'+
