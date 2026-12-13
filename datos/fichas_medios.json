@@ -2481,9 +2481,15 @@
 "cierre": "",
 "pais": "España",
 "web": "https://www.hoy.es",
-"nota": "",
+"nota": "Hoy es un diario generalista extremeño de ámbito regional, editado en Badajoz desde 1933 y tradicionalmente definido con una línea editorial de carácter conservador. Pertenece al grupo Vocento y cuenta con delegaciones en Mérida, Cáceres y Plasencia. Apuesta por el periodismo visual y las visualizaciones infográficas sobre la actualidad de Extremadura.",
 "cc": "es",
-"logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoy.es.svg"
+"logo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoy.es.svg",
+"tipo": "diario",
+"sede": "Badajoz",
+"idioma": "español",
+"fundador": "Editorial Católica",
+"propietario": "Vocento (España)",
+"director": "Mar Domínguez"
 },
 "Edge": {
 "nombre": "Edge",

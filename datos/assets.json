@@ -70,7 +70,8 @@
 "The Wall Street Journal": "assets/medios/the-wall-street-journal-avatar.png",
 "The Washington Post": "assets/medios/the-washington-post-avatar.png",
 "Wired": "assets/medios/wired-avatar.png",
-"XL Semanal": "assets/medios/xl-semanal-avatar.png"
+"XL Semanal": "assets/medios/xl-semanal-avatar.png",
+"Hoy": "assets/medios/hoy-avatar.png"
 },
 "logos": {
 "Cinco Días": "assets/medios/cinco-dias-logo.svg",
@@ -160,7 +161,8 @@
 "The Wall Street Journal": false,
 "The Washington Post": false,
 "Wired": false,
-"XL Semanal": false
+"XL Semanal": false,
+"Hoy": false
 },
 "avisos": {
 "ABC (avatar)": [
@@ -259,6 +261,7 @@
 "The Wall Street Journal": "assets/medios/the-wall-street-journal-avatar-w.png",
 "The Washington Post": "assets/medios/the-washington-post-avatar-w.png",
 "Wired": "assets/medios/wired-avatar-w.png",
-"XL Semanal": "assets/medios/xl-semanal-avatar-w.png"
+"XL Semanal": "assets/medios/xl-semanal-avatar-w.png",
+"Hoy": "assets/medios/hoy-avatar-w.png"
 }
 }
