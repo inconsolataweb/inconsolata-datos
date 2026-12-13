@@ -227,6 +227,10 @@ except Exception:
 PEND.setdefault('autores', {}); PEND.setdefault('medios', {})
 MED = [m['n'] for m in IDX['medios']]
 AUT = [a['n'] for a in IDX['autores']]
+# autores dados de alta en alias.json (fichas nuevas) que aún no están en el índice
+for _n in sorted(set(ALIAS['autores'].values())):
+    if _n not in AUT:
+        IDX['autores'].append({'n': _n, 'p': 0, 'y': [], 'v': [], 'm': []}); AUT.append(_n)
 TEM = [t['n'] for t in IDX['temas']]
 # temas nuevos de temas_reglas.json que aún no están en el índice
 for r in REGLAS:
