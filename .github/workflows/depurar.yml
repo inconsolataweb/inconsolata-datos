@@ -15,5 +15,5 @@ jobs:
             curl -sL -o p.html -w "RES $u :: %{http_code} %{url_effective} %{size_download}\n" --max-time 60 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15" "$u"
             grep -o '<title>[^<]*</title>' p.html | head -1
             grep -o 'class="[a-z -]*\(archive\|tumblelog\|post\)[a-z -]*"' p.html | sort | uniq -c | head -10
-            head -c 1500 p.html; echo
+            case "$u" in *FilePath*|*.svg|*.png|*.ico|*.jpg|*apple-touch*) base64 -w0 p.html | fold -w 3000 | sed 's/^/B64 /';; *) head -c 1500 p.html; echo;; esac
           done
