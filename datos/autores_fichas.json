@@ -533,5 +533,17 @@
     "genero": "autor",
     "oficio": "periodista visual",
     "texto": "Periodista visual del Financial Times, dentro del equipo de historias e investigaciones visuales del diario."
+  },
+  "Albert Asensio": {
+    "genero": "autor",
+    "oficio": "ilustrador",
+    "pais": "España",
+    "cc": "es",
+    "texto": "Ilustrador formado en diseño gráfico en la Escuela de Arte y Diseño de Tarragona. Desde 2007 ilustra para editoriales como Anaya, Juventud, Random House Mondadori o Planeta y para la prensa, sobre todo La Vanguardia."
+  },
+  "Susana Ribot": {
+    "genero": "autora",
+    "oficio": "cartógrafa",
+    "texto": "Cartógrafa. Firma los mapas del Dossier de La Vanguardia."
   }
 }
