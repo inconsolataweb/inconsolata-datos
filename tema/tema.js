@@ -841,7 +841,7 @@ function liteHome(o){var P=o.P,cat=o.cat,mm=o.mm,COL=['c-mag','c-cya','c-ink','c
 
 // ------------------------------------------------------------------ p\u00e1ginas propias
 // /buscador, /medios(#slug), /autores(#nombre), /estadisticas(#a\u00f1o), /especiales(#slug), /novedades, /cronologia(#a\u00f1o), /muchomas(#a\u00f1o)
-var RUTA=(location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(?:\.html)?\/?$/)||[])[1]||'';
+var RUTA=(!/\/post\//.test(location.pathname)&&location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(?:\.html)?\/?$/)||[])[1]||'';
 var Y1=new Date().getFullYear(),TIPOS_ORD=['info','carto','port','ilus','foto','video','publi','online'];
 var MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function fcorta(d){return +d.slice(8,10)+' '+MES3[+d.slice(5,7)-1]+' '+d.slice(0,4);}
@@ -1933,7 +1933,8 @@ function autocompleta(cat){
 [].forEach.call(document.querySelectorAll('.srch'),function(f){f.addEventListener('submit',function(){var v=f.querySelector('input').value.trim();location.href='/buscador'+(v?'#q='+encodeURIComponent(v):'');});});
 })();
 
-if(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(\.html)?\/?$/.test(location.pathname)){var _ep=function(){document.body.classList.add('es-pagina');};if(document.body)_ep();else document.addEventListener('DOMContentLoaded',_ep);}
+if(/\/post\//.test(location.pathname)){var _np=function(){document.body.classList.remove('es-pagina');};if(document.body)_np();document.addEventListener('DOMContentLoaded',_np);}
+else if(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(\.html)?\/?$/.test(location.pathname)){var _ep=function(){document.body.classList.add('es-pagina');};if(document.body)_ep();else document.addEventListener('DOMContentLoaded',_ep);}
 /* enlaces del men\u00fa a\u00f1adidos despu\u00e9s del \u00faltimo pegado del tema: se insertan desde aqu\u00ed si el HTML pegado a\u00fan no los trae */
 (function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
  var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho m\u00e1s';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};

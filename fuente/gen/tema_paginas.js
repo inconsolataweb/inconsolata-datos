@@ -1,6 +1,6 @@
 // ------------------------------------------------------------------ páginas propias
 // /buscador, /medios(#slug), /autores(#nombre), /estadisticas(#año), /especiales(#slug), /novedades, /cronologia(#año), /muchomas(#año)
-var RUTA=(location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(?:\.html)?\/?$/)||[])[1]||'';
+var RUTA=(!/\/post\//.test(location.pathname)&&location.pathname.match(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(?:\.html)?\/?$/)||[])[1]||'';
 var Y1=new Date().getFullYear(),TIPOS_ORD=['info','carto','port','ilus','foto','video','publi','online'];
 var MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function fcorta(d){return +d.slice(8,10)+' '+MES3[+d.slice(5,7)-1]+' '+d.slice(0,4);}
