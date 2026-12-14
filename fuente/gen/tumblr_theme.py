@@ -952,7 +952,7 @@ except Exception:
 BIENVENIDA = BIENVENIDA.replace('__ESPV__', _ESPV)
 JS_FINAL = BIENVENIDA + JS.replace('__SYMS__', json.dumps('<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + re.sub(r'</?svg[^>]*>', '', symbols() + tema_symbols()) + '</svg>', ensure_ascii=False)).replace('__VJS__', VJS.replace('ESPIRAL', json.dumps(ESPIRAL_COLOR))).replace('__TN__', json.dumps({k: v[0] for k, v in TIPOS.items()}, ensure_ascii=False)).replace('__TS__', json.dumps([tslug(n) for n in _TEM])).replace('__PJS__', PJS).replace('__PAGJS__', PAG_JS)
 JS_FINAL += r"""
-if(typeof RUTA!=='undefined'&&RUTA&&document.body)document.body.classList.add('es-pagina');
+if(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(\.html)?\/?$/.test(location.pathname)){var _ep=function(){document.body.classList.add('es-pagina');};if(document.body)_ep();else document.addEventListener('DOMContentLoaded',_ep);}
 /* enlaces del menú añadidos después del último pegado del tema: se insertan desde aquí si el HTML pegado aún no los trae */
 (function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
  var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho más';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};

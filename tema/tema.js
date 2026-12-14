@@ -1933,7 +1933,7 @@ function autocompleta(cat){
 [].forEach.call(document.querySelectorAll('.srch'),function(f){f.addEventListener('submit',function(){var v=f.querySelector('input').value.trim();location.href='/buscador'+(v?'#q='+encodeURIComponent(v):'');});});
 })();
 
-if(typeof RUTA!=='undefined'&&RUTA&&document.body)document.body.classList.add('es-pagina');
+if(/\/(buscador|medios|autores|estadisticas|especiales|novedades|cronologia|muchomas)(\.html)?\/?$/.test(location.pathname)){var _ep=function(){document.body.classList.add('es-pagina');};if(document.body)_ep();else document.addEventListener('DOMContentLoaded',_ep);}
 /* enlaces del men\u00fa a\u00f1adidos despu\u00e9s del \u00faltimo pegado del tema: se insertan desde aqu\u00ed si el HTML pegado a\u00fan no los trae */
 (function(){var pon=function(){[].forEach.call(document.querySelectorAll('a[href="/cronologia"]'),function(c){var n=c.nextElementSibling;if(n&&n.getAttribute('href')==='/muchomas')return;
  var a=document.createElement('a');a.href='/muchomas';a.textContent='Mucho m\u00e1s';if(c.className)a.className=c.className;c.parentNode.insertBefore(a,c.nextSibling);});};
