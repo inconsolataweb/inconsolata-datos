@@ -562,6 +562,11 @@ function fechasTr(t,d){var fp=new Date(d+'T12:00:00'),o={},re=/((?:\d{1,2}\s*(?:
    if(!m[3]&&(f-fp)/864e5>20)f=new Date(y-1,mes,+dd,12);if((f-fp)/864e5>20||(fp-f)/864e5>3660)return;
    o[f.getFullYear()+'-'+('0'+(f.getMonth()+1)).slice(-2)+'-'+('0'+f.getDate()).slice(-2)]=1;});}
  return Object.keys(o).sort();}
+// periodos de publicaciones mensuales o trimestrales: «de octubre a diciembre de 2026», «octubre-diciembre 2026», «octubre de 2026»
+function mesesTr(t){var M='(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)',m;
+ if((m=(t||'').match(new RegExp('(?:^|[^\\d\\s]\\s*|\\s)(?:de\\s+)?'+M+'\\s*(?:a|al|y|[-–—/])\\s*'+M+'\\s+(?:de\\s+|del\\s+)?(\\d{4})','i'))))
+  return m[1].toLowerCase().replace('setiembre','septiembre')+'–'+m[2].toLowerCase().replace('setiembre','septiembre')+' de '+m[3];
+ return '';}
 function fechaRango(L){if(!L.length)return '';if(L.length===1)return fecha(L[0]);var a=L[0],b=L[L.length-1];
  if(a.slice(0,7)===b.slice(0,7))return (+a.slice(8,10))+'–'+fecha(b);
  return (a.slice(0,4)===b.slice(0,4)?(+a.slice(8,10))+' de '+MESES[+a.slice(5,7)-1]:fecha(a))+' – '+fecha(b);}
@@ -796,7 +801,8 @@ function post(art,meta,cat,medido){
  var dl='';
  if(meds.length)dl+='<dt>Medio'+(meds.length>1?'s':'')+'</dt><dd>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>'+(m.pais?' · '+esc(m.pais):'');}).join('<br>')+'</dd>';
  var FTR=fechasTr([].map.call(art.querySelectorAll('.fuente .f-tx'),function(x){return x.textContent;}).join(' '),d);
- dl+='<dt>Fecha</dt><dd>'+(FTR.length?fechaRango(FTR):fecha(d))+'</dd>';
+ var FTX=[].map.call(art.querySelectorAll('.fuente .f-tx'),function(x){return x.textContent;}).join(' '),FMR=!FTR.length&&mesesTr(FTX);
+ dl+='<dt>Fecha</dt><dd>'+(FTR.length?fechaRango(FTR):FMR?FMR.charAt(0).toUpperCase()+FMR.slice(1):fecha(d))+'</dd>';
  // la fecha de publicación del post, en pequeño antes del cuerpo (la de los trabajos va en el cuadro negro y en la ficha)
  if(d&&!art.querySelector('.pub-f')){var pf=document.createElement('div');pf.className='pub-f';pf.innerHTML='Publicado el <time datetime="'+d+'">'+fecha(d)+'</time>';body.insertBefore(pf,body.firstChild);}
  if(tipos.length)dl+='<dt>Tipo</dt><dd>'+tipos.map(function(k){return esc(TN[k]);}).join(', ')+'</dd>';
