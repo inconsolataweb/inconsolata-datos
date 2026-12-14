@@ -111,6 +111,9 @@ function fechasTr(t,d){var fp=new Date(d+'T12:00:00'),o={},re=/((?:\d{1,2}\s*(?:
 function mesesTr(t){var M='(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)',m;
  if((m=(t||'').match(new RegExp('(?:^|[^\\d\\s]\\s*|\\s)(?:de\\s+)?'+M+'\\s*(?:a|al|y|[-\u2013\u2014/])\\s*'+M+'\\s+(?:de\\s+|del\\s+)?(\\d{4})','i'))))
   return m[1].toLowerCase().replace('setiembre','septiembre')+'\u2013'+m[2].toLowerCase().replace('setiembre','septiembre')+' de '+m[3];
+ // un solo mes sin d\u00eda (\u00aboctubre de 2026\u00bb, \u00aboctubre 2026\u00bb), para las revistas mensuales; no vale si lleva un d\u00eda delante
+ var re=new RegExp('(\\d{1,2}\\s*(?:de\\s+)?)?\\b'+M+'\\s+(?:de\\s+|del\\s+)?(\\d{4})','gi');
+ while((m=re.exec(t||''))){if(!m[1])return m[2].toLowerCase().replace('setiembre','septiembre')+' de '+m[3];}
  return '';}
 function fechaRango(L){if(!L.length)return '';if(L.length===1)return fecha(L[0]);var a=L[0],b=L[L.length-1];
  if(a.slice(0,7)===b.slice(0,7))return (+a.slice(8,10))+'\u2013'+fecha(b);
