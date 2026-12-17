@@ -99,9 +99,18 @@ function cintaMM(){[].forEach.call(document.querySelectorAll('[data-cinta]'),fun
 
 // especial web (etiqueta «especial web»): banda blanca a todo el ancho con el GIF en un navegador y una tira de contactos
 // especiales web con página propia que tiene muro de portadas (assets/<página>/s/N.jpg): la banda de la portada lo lleva de fondo
-var FONDOS={eps50:6,america250:'patron',versiones29n:'duelo'};
+var FONDOS={eps50:6,america250:'patron',versiones29n:'duelo',economitos:'mosaico'};
+// 'mosaico': en vez del navegador, una cuadrícula de piezas (ajuste «mosaico» del post) que se van dando la vuelta y descubren otras
+function mosaicoHTML(L,lk,n){if(!L||!L.length)return '';var h='';setTimeout(function(){[].forEach.call(document.querySelectorAll('.ewz'),function(e){mosaicoAnima(e,L);});},50);for(var i=0;i<n;i++){var a=L[i%L.length],b=L[(i+n)%L.length];
+ h+='<span class="ewz-c"><span class="ewz-g"><img class="ewz-a" src="'+esc(a)+'" alt=""><img class="ewz-b" src="'+esc(b)+'" alt="" loading="lazy"></span></span>';}
+ return '<a class="ewz" href="'+esc(lk)+'" aria-hidden="true" tabindex="-1" style="--n:'+n+'" data-n="'+L.length+'">'+h+'</a>';}
+// cada 1,4 s una casilla al azar gira y enseña la pieza siguiente de la lista; la cara oculta se cambia mientras no se ve
+function mosaicoAnima(el,L){if(!el||el.dataset.on||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;el.dataset.on=1;
+ var cs=[].slice.call(el.querySelectorAll('.ewz-c')),n=cs.length,k=2*n,ult=-1;
+ setInterval(function(){if(document.hidden)return;var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var i;do{i=Math.floor(Math.random()*n);}while(i===ult&&n>1);ult=i;
+  var c=cs[i],v=c.classList.toggle('v'),oculta=c.querySelector(v?'.ewz-a':'.ewz-b');setTimeout(function(){oculta.src=L[k++%L.length];},900);},1400);}
 // fondo de la banda: muro de portadas (número de tiras) o el patrón de estrellas y franjas de la revista ('patron')
-function fondoHTML(fd,n){return FONDOS[fd]==='duelo'?'<div class="ewmf ewdu" aria-hidden="true"></div>':FONDOS[fd]==='patron'?'<div class="ewmf ewpt" aria-hidden="true"></div>':muroFondo(fd,n);}
+function fondoHTML(fd,n){if(FONDOS[fd]==='mosaico')return '';return FONDOS[fd]==='duelo'?'<div class="ewmf ewdu" aria-hidden="true"></div>':FONDOS[fd]==='patron'?'<div class="ewmf ewpt" aria-hidden="true"></div>':muroFondo(fd,n);}
 function fondoDe(lk){var m=(lk||'').match(/^(?:https?:\/\/(?:www\.)?inconsolata\.com)?\/([a-z0-9-]+)\/?(?:[?#].*)?$/);return m&&FONDOS[m[1]]?m[1]:'';}
 function muroFondo(sl,n){var B='https://cdn.jsdelivr.net/gh/inconsolataweb/inconsolata-datos@especiales/'+sl+'/s/',h='';
  for(var c=0;c<n;c++){var im='<img src="'+B+c+'.jpg" alt="" onerror="this.onerror=null;this.src=this.src+\'?r=1\'">';h+='<div class="ewmf-c"><div class="ewmf-p" style="animation-duration:'+(150+c*23%60)+'s">'+im+im+'</div></div>';}
@@ -112,9 +121,10 @@ function webSec(p,W){var AJp=(typeof AJ!=='undefined'&&AJ[p.id]&&AJ[p.id].pies)|
  var ext=/^https?:/.test(lk)&&!/inconsolata\.com|tumblr\.com/.test(lk);
  var fd=fondoDe(lk),pt=fd&&(FONDOS[fd]==='patron'||FONDOS[fd]==='duelo'),cv=pt?((AJ[p.id]||{}).imagen||w.g||''):'';
  return '<section class="ew'+(fd?' ew-mf':'')+(cv?' ew-pt':'')+(FONDOS[fd]==='duelo'?' ew-du':'')+'">'+(fd?fondoHTML(fd,innerWidth<900?3:FONDOS[fd]):'')+'<div class="wrap ew-in"><div class="ew-tx"><span class="caps ew-k">'+(p.d===hoyISO()?'Hoy » ':'')+'Especial » '+esc((AJ[p.id]||{}).ruta||'la web')+'</span><h2 class="soft"><a href="'+esc(lk)+'"'+(ext?' rel="noopener"':'')+'>'+destaca(p.t)+'</a></h2>'+
-  (w.b?'<p>'+esc(primeras(w.b,240))+'</p>':'')+'<a class="ew-cta" href="'+esc(lk)+'">Ver la presentación »</a></div>'+
+  (w.b?'<p>'+esc(primeras(w.b,240))+'</p>':'')+(FONDOS[fd]==='mosaico'?'':'<a class="ew-cta" href="'+esc(lk)+'">Ver la presentación »</a>')+'</div>'+
+  (FONDOS[fd]==='mosaico'?mosaicoHTML((AJ[p.id]||{}).mosaico,lk,12):'')+
   (cv?'<a class="ew-cv" href="'+esc(lk)+'" aria-hidden="true" tabindex="-1"><img src="'+esc(cv)+'" alt=""></a>':'')+
-  (w.g?'<a class="ew-nav" href="'+esc(lk)+'" aria-hidden="true" tabindex="-1"><span class="ew-bar"><i></i><i></i><i></i><span>'+esc(url)+'</span></span><span class="ew-win"><img src="'+esc(w.g)+'" alt=""></span></a>':'')+'</div>'+
+  (w.g&&FONDOS[fd]!=='mosaico'?'<a class="ew-nav" href="'+esc(lk)+'" aria-hidden="true" tabindex="-1"><span class="ew-bar"><i></i><i></i><i></i><span>'+esc(url)+'</span></span><span class="ew-win"><img src="'+esc(w.g)+'" alt=""></span></a>':'')+'</div>'+
   ((w.fr||[]).length?'<div class="ew-tira"><div class="ew-tr">'+w.fr.map(function(f){return '<a href="'+esc(lk)+'"><img loading="lazy" src="'+esc(f[0])+'" alt="'+esc(f[1]||'')+'">'+(f[1]?'<span class="caps">'+esc(f[1])+' ▸</span>':'')+'</a>';}).join('')+'</div></div>':'')+'</section>';}
 function xdaySec(x){return '<section class="xday"><div class="in"><a href="'+esc(x.u)+'" class="xd-a"><span class="caps xd-k">'+(x.d===hoyISO()?'Hoy sale el EXTRA! »':'Recién salido »')+'</span>'+
  '<div class="w" aria-label="EXTRA!">Extra!</div><div class="t">'+(x.num?'Nº '+x.num+' · ':'')+'lo mejor del diseño de prensa'+(x.mes?' de '+esc(x.mes):'')+'</div>'+
@@ -353,7 +363,7 @@ function ltHero(p,k){var u=ltImg(p);
 function ltWeb(p,W){var w=W&&W.i===p.id?W:{u:p.u,lk:p.lk,t:p.t,b:p.txt,g:p.gif||(p.ims[0]&&p.ims[0].big)},lk=w.lk||p.u;
  var fd=fondoDe(lk),cv=fd&&(FONDOS[fd]==='patron'||FONDOS[fd]==='duelo')?((AJ[p.id]||{}).imagen||w.g||''):'';
  return '<a class="lt-web'+(fd?' ew-mf':'')+(cv?' ew-pt':'')+(FONDOS[fd]==='duelo'?' ew-du':'')+'" href="'+esc(lk)+'">'+(fd?fondoHTML(fd,3):'')+(cv?'<span class="lt-cv"><img src="'+esc(cv)+'" alt=""></span>':'')+'<span class="lt-kk">'+(p.d===hoyISO()?'Hoy » ':'')+'Especial » '+esc((AJ[p.id]||{}).ruta||'la web')+'</span><span class="lt-ht">'+destaca(w.t||p.t)+'</span>'+
-  (w.g&&!fd?'<span class="lt-wf"><span class="lt-wb"><i></i><i></i><i></i></span><img src="'+esc(w.g)+'" alt=""></span>':'')+(w.b?'<span class="lt-wp">'+esc(primeras(w.b,160))+'</span>':'')+'<span class="lt-cta">Ver la presentación »</span></a>';}
+  (FONDOS[fd]==='mosaico'?mosaicoHTML((AJ[p.id]||{}).mosaico,lk,6).replace('<a class="ewz"','<span class="ewz lt-z"').replace(/<\/a>$/,'</span>'):'')+(w.g&&!fd?'<span class="lt-wf"><span class="lt-wb"><i></i><i></i><i></i></span><img src="'+esc(w.g)+'" alt=""></span>':'')+(w.b?'<span class="lt-wp">'+esc(primeras(w.b,160))+'</span>':'')+(FONDOS[fd]==='mosaico'?'':'<span class="lt-cta">Ver la presentación »</span>')+'</a>';}
 function ltMM(mm){var fr=mm.fr||[],num=(mm.t.match(/semana\s+([IVXLCDM]+)(?![A-Za-zÁÉÍÓÚáéíóúÑñ])/)||[])[1]||'';
  return '<section class="lt-mm"><div class="lt-in"><span class="lt-kk">'+(mm.d===hoyISO()?'Hoy » ':'')+'La semana en infografías</span><a class="lt-mmt" href="'+esc(mm.u)+'"><span class="soft">mucho más »</span> <b>'+esc(num.toUpperCase())+'</b></a></div>'+
   '<div class="lt-sw lt-fr">'+fr.map(function(f,i){return '<a href="'+esc(mm.u)+'#mm-'+(i+1)+'"><span class="lt-fi"><img loading="lazy" src="'+esc(f[0])+'" alt="" onerror="this.remove()"></span><span class="lt-fc">'+esc(f[1]||'')+'</span></a>';}).join('')+

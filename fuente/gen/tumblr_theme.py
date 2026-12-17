@@ -36,6 +36,17 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
         '<div class="mh-prog" aria-hidden="true"><span id="mh-bar"></span></div></div>')
 
 TCSS = """
+/* especial web con mosaico (Economitos): cuadrícula de piezas que van girando */
+.ewz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--ink);padding:6px;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--yellow);transform:rotate(1.2deg);text-decoration:none}
+.ewz-c{display:block;aspect-ratio:1;perspective:900px}
+.ewz-g{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.ewz-c.v .ewz-g{transform:rotateY(180deg)}
+.ewz-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ewz-b{transform:rotateY(180deg)}
+.ewz:hover{box-shadow:16px 16px 0 var(--accent)}
+.lt-z{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:14px 0 4px;transform:none;box-shadow:6px 6px 0 var(--yellow)}
+@media (max-width:900px){.ewz{grid-template-columns:repeat(3,1fr);transform:none;box-shadow:8px 8px 0 var(--yellow)}.ewz .ewz-c:nth-child(n+10){display:none}}
+
 /* página /muchomas */
 .v-muchomas .crumbs{position:relative;z-index:1}
 .mmp-band{background:var(--yellow);border-bottom:3px solid var(--ink);position:relative;overflow:hidden;margin-top:-1px}
