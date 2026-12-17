@@ -590,7 +590,8 @@ function webSec(p,W){var AJp=(typeof AJ!=='undefined'&&AJ[p.id]&&AJ[p.id].pies)|
  var lk=w.lk||p.u,dom=(lk.match(/^https?:\/\/([^/?#]+)(\/[^?#]*)?/)||[]);var url=dom[1]?(dom[1].replace(/^www\./,'')+(dom[2]&&dom[2]!=='/'?dom[2]:'')):'inconsolata.com'+(lk.charAt(0)==='/'?lk:'');
  var ext=/^https?:/.test(lk)&&!/inconsolata\.com|tumblr\.com/.test(lk);
  var fd=fondoDe(lk),pt=fd&&(FONDOS[fd]==='patron'||FONDOS[fd]==='duelo'),cv=pt?((AJ[p.id]||{}).imagen||w.g||''):'';
- return '<section class="ew'+(fd?' ew-mf':'')+(cv?' ew-pt':'')+(FONDOS[fd]==='duelo'?' ew-du':'')+'">'+(fd?fondoHTML(fd,innerWidth<900?3:FONDOS[fd]):'')+'<div class="wrap ew-in"><div class="ew-tx"><span class="caps ew-k">'+(p.d===hoyISO()?'Hoy \u00bb ':'')+'Especial \u00bb '+esc((AJ[p.id]||{}).ruta||'la web')+'</span><h2 class="soft"><a href="'+esc(lk)+'"'+(ext?' rel="noopener"':'')+'>'+destaca(p.t)+'</a></h2>'+
+ var mz=FONDOS[fd]==='mosaico';
+ return '<section class="ew'+(fd&&!mz?' ew-mf':'')+(mz?' ew-mz':'')+(cv?' ew-pt':'')+(FONDOS[fd]==='duelo'?' ew-du':'')+'">'+(fd?fondoHTML(fd,innerWidth<900?3:FONDOS[fd]):'')+'<div class="wrap ew-in"><div class="ew-tx"><span class="caps ew-k">'+(p.d===hoyISO()?'Hoy \u00bb ':'')+'Especial \u00bb '+esc((AJ[p.id]||{}).ruta||'la web')+'</span><h2 class="soft"><a href="'+esc(lk)+'"'+(ext?' rel="noopener"':'')+'>'+destaca(p.t)+'</a></h2>'+
   (w.b?'<p>'+esc(primeras(w.b,240))+'</p>':'')+(FONDOS[fd]==='mosaico'?'':'<a class="ew-cta" href="'+esc(lk)+'">Ver la presentaci\u00f3n \u00bb</a>')+'</div>'+
   (FONDOS[fd]==='mosaico'?mosaicoHTML((AJ[p.id]||{}).mosaico,lk,12):'')+
   (cv?'<a class="ew-cv" href="'+esc(lk)+'" aria-hidden="true" tabindex="-1"><img src="'+esc(cv)+'" alt=""></a>':'')+
