@@ -1,0 +1,448 @@
+{
+ "entregas": [
+  {
+   "id": "2026-12",
+   "d": "2026-12-17",
+   "post": "",
+   "t": "Guerras, urnas y petróleo en *minigráficos*",
+   "intro": "Ocho semanas de The Economist dan para mucho: la guerra de Irán vista desde el aire, el giro electoral en Estados Unidos y Brasil, el dron ruso desmontado pieza a pieza, el mar de Aral que se evapora o los hogares estadounidenses que ya prefieren perro a gato. Treinta minigráficos y minimapas para ir dándoles la vuelta uno a uno.",
+   "fuente": "The Economist, vol. 461, nº 9.622 a 9.629",
+   "fechas": "24 y 31 de octubre; 7, 14, 21 y 28 de noviembre; 5 y 12 de diciembre de 2026",
+   "periodo": "24 oct – 12 dic 2026",
+   "pz": [
+    {
+     "f": "g01.jpg",
+     "tipo": "grafico",
+     "t": "Las grandes tecnológicas se endeudan para la IA",
+     "s": "Emisión de préstamos y bonos por tipo de emisor, de los gigantes de la nube a las eléctricas, 2023-2026",
+     "h": [
+      "Tecnología",
+      "Economía"
+     ],
+     "w": 542,
+     "hh": 661
+    },
+    {
+     "f": "g02.jpg",
+     "tipo": "grafico",
+     "t": "Crítica y público, cada vez más de acuerdo",
+     "s": "Correlación entre las notas de la crítica y las del público en las películas desde 2005",
+     "h": [
+      "Cine"
+     ],
+     "w": 542,
+     "hh": 559
+    },
+    {
+     "f": "g03.jpg",
+     "tipo": "grafico",
+     "t": "Las encuestas fallan menos de lo que creemos",
+     "s": "Error medio de los sondeos en 469 elecciones de 49 países desde 1946",
+     "h": [
+      "Elecciones",
+      "Datos y visualización"
+     ],
+     "w": 542,
+     "hh": 560
+    },
+    {
+     "f": "g04.jpg",
+     "tipo": "grafico",
+     "t": "Los videojuegos que más se juegan en PlayStation",
+     "s": "Clasificación anual de los títulos con más jugadores en Estados Unidos, 2020-2025",
+     "h": [
+      "Tecnología"
+     ],
+     "w": 459,
+     "hh": 560
+    },
+    {
+     "f": "g05.jpg",
+     "tipo": "grafico",
+     "t": "¿Quién tiene las mejores estadísticas oficiales?",
+     "s": "Indicador del Banco Mundial sobre la solidez de los sistemas estadísticos según la renta de cada país",
+     "h": [
+      "Datos y visualización",
+      "Economía"
+     ],
+     "w": 460,
+     "hh": 703
+    },
+    {
+     "f": "g06.jpg",
+     "tipo": "grafico",
+     "t": "El dron ruso, pieza a pieza",
+     "s": "De dónde sale cada componente del Geran-4: Rusia, China e Irán",
+     "h": [
+      "Guerra en Ucrania",
+      "Guerras y conflictos",
+      "Tecnología"
+     ],
+     "w": 952,
+     "hh": 647
+    },
+    {
+     "f": "g07.jpg",
+     "tipo": "grafico",
+     "t": "El eje China-Rusia-Irán-Corea del Norte",
+     "s": "Los flujos de armas, petróleo y comercio que unen a los cuatro países, y su gasto militar frente al de EE UU",
+     "h": [
+      "Guerras y conflictos"
+     ],
+     "w": 460,
+     "hh": 1048
+    },
+    {
+     "f": "g08.jpg",
+     "tipo": "grafico",
+     "t": "La fecundidad se desploma en Asia",
+     "s": "Hijos por mujer según la renta per cápita en 2025, con el sudeste asiático destacado",
+     "h": [
+      "Economía"
+     ],
+     "w": 459,
+     "hh": 589
+    },
+    {
+     "f": "g09.jpg",
+     "tipo": "grafico",
+     "t": "El mundo de Warren Buffett",
+     "s": "Seis décadas de Berkshire Hathaway frente al S&P 500",
+     "h": [
+      "Economía"
+     ],
+     "w": 953,
+     "hh": 1391
+    },
+    {
+     "f": "g10.jpg",
+     "tipo": "grafico",
+     "t": "Estados Unidos gira hacia los demócratas",
+     "s": "Cambio en el margen de voto por condado entre las presidenciales de 2024 y las legislativas de 2026",
+     "h": [
+      "Elecciones en EEUU",
+      "Elecciones"
+     ],
+     "w": 1124,
+     "hh": 898
+    },
+    {
+     "f": "g11.jpg",
+     "tipo": "grafico",
+     "t": "¿Enseñar a imaginar?",
+     "s": "Porcentaje que considera la imaginación una cualidad que deben aprender los niños, según la desigualdad de cada país",
+     "h": [],
+     "w": 542,
+     "hh": 729
+    },
+    {
+     "f": "g12.jpg",
+     "tipo": "grafico",
+     "t": "Quién ocupa las órbitas",
+     "s": "Las órbitas de los satélites y el peso de Starlink y la basura espacial entre los objetos catalogados",
+     "h": [
+      "Ciencia y espacio",
+      "Tecnología"
+     ],
+     "w": 460,
+     "hh": 674
+    },
+    {
+     "f": "g13.jpg",
+     "tipo": "grafico",
+     "t": "El vanadio y las sanciones a Rusia",
+     "s": "Precio del ferrovanadio en EE UU desde 2022 y los hitos de las sanciones a Evraz",
+     "h": [
+      "Economía",
+      "Guerra en Ucrania"
+     ],
+     "w": 952,
+     "hh": 618
+    },
+    {
+     "f": "g14.jpg",
+     "tipo": "grafico",
+     "t": "Cómo reacciona el mercado a Trump",
+     "s": "Movimientos del S&P 500 y del petróleo tras los anuncios del presidente, de los aranceles a Ormuz",
+     "h": [
+      "Economía",
+      "Guerra en Irán"
+     ],
+     "w": 952,
+     "hh": 675
+    },
+    {
+     "f": "g15.jpg",
+     "tipo": "grafico",
+     "t": "El voto hispano y asiático en juego",
+     "s": "Peso de los votantes hispanos y asiático-americanos en los distritos más disputados de 2026",
+     "h": [
+      "Elecciones en EEUU",
+      "Migraciones"
+     ],
+     "w": 1125,
+     "hh": 1304
+    },
+    {
+     "f": "g16.jpg",
+     "tipo": "grafico",
+     "t": "El petróleo en un año de guerra",
+     "s": "Precios del crudo en 2026 y de dónde importa China su petróleo",
+     "h": [
+      "Economía",
+      "Guerra en Irán"
+     ],
+     "w": 542,
+     "hh": 1101
+    },
+    {
+     "f": "g17.jpg",
+     "tipo": "grafico",
+     "t": "Más perros que gatos",
+     "s": "Hogares estadounidenses con perro y con gato desde 2010",
+     "h": [],
+     "w": 459,
+     "hh": 474
+    },
+    {
+     "f": "m01.jpg",
+     "tipo": "mapa",
+     "t": "El Cuerno de África, en llamas",
+     "s": "Muertes por violencia armada en Sudán, Etiopía, Somalia y Yemen en 2026",
+     "h": [
+      "Guerras y conflictos"
+     ],
+     "w": 1126,
+     "hh": 933
+    },
+    {
+     "f": "m02.jpg",
+     "tipo": "mapa",
+     "t": "Brasil, partido en dos",
+     "s": "Primera vuelta de las presidenciales: el voto al candidato más votado en cada municipio",
+     "h": [
+      "Elecciones"
+     ],
+     "w": 543,
+     "hh": 730
+    },
+    {
+     "f": "m03.jpg",
+     "tipo": "mapa",
+     "t": "La frontera que se disputan India y China",
+     "s": "Arunachal Pradesh, entre el Himalaya y el Brahmaputra",
+     "h": [
+      "Guerras y conflictos"
+     ],
+     "w": 543,
+     "hh": 560
+    },
+    {
+     "f": "m04.jpg",
+     "tipo": "mapa",
+     "t": "Australia mira al Indo-Pacífico",
+     "s": "La base naval de Stirling y su posición frente a Asia",
+     "h": [
+      "Guerras y conflictos"
+     ],
+     "w": 539,
+     "hh": 559
+    },
+    {
+     "f": "m05.jpg",
+     "tipo": "mapa",
+     "t": "Cuánto cuesta irse de Europa",
+     "s": "El impuesto sobre las plusvalías a quienes emigran, país por país",
+     "h": [
+      "Economía",
+      "Europa"
+     ],
+     "w": 543,
+     "hh": 729
+    },
+    {
+     "f": "m06.jpg",
+     "tipo": "mapa",
+     "t": "Dónde llueve más y dónde menos en África",
+     "s": "Cambio de la lluvia anual en 2011-2024 frente a 1981-2010",
+     "h": [
+      "Clima y medio ambiente"
+     ],
+     "w": 461,
+     "hh": 705
+    },
+    {
+     "f": "m07.jpg",
+     "tipo": "mapa",
+     "t": "Kiribati, en mitad del Pacífico",
+     "s": "Los archipiélagos de Kiribati entre Australia y Hawái",
+     "h": [],
+     "w": 461,
+     "hh": 561
+    },
+    {
+     "f": "m08.jpg",
+     "tipo": "mapa",
+     "t": "Hambre en el Cuerno de África",
+     "s": "Previsión de inseguridad alimentaria entre octubre de 2026 y enero de 2027",
+     "h": [
+      "Guerras y conflictos",
+      "Salud"
+     ],
+     "w": 461,
+     "hh": 533
+    },
+    {
+     "f": "m09.jpg",
+     "tipo": "mapa",
+     "t": "Los países que ha atacado Trump",
+     "s": "Ataques de EE UU en el primer y el segundo mandato, y los países amenazados",
+     "h": [
+      "Guerras y conflictos",
+      "Guerra en Irán"
+     ],
+     "w": 1126,
+     "hh": 560
+    },
+    {
+     "f": "m10.jpg",
+     "tipo": "mapa",
+     "t": "Japón, sobre cuatro placas",
+     "s": "Los grandes terremotos recientes y las placas tectónicas bajo el archipiélago",
+     "h": [
+      "Catástrofes y accidentes"
+     ],
+     "w": 543,
+     "hh": 561
+    },
+    {
+     "f": "m11.jpg",
+     "tipo": "mapa",
+     "t": "La guerra de Irán, desde el aire",
+     "s": "Ataques de EE UU, Israel e Irán y sus aliados entre febrero y noviembre de 2026",
+     "h": [
+      "Guerra en Irán",
+      "Guerras y conflictos"
+     ],
+     "w": 543,
+     "hh": 695
+    },
+    {
+     "f": "m12.jpg",
+     "tipo": "mapa",
+     "t": "El mar de Aral se evapora",
+     "s": "Su superficie en 1960, 2004 y 2021",
+     "h": [
+      "Clima y medio ambiente"
+     ],
+     "w": 554,
+     "hh": 585
+    },
+    {
+     "f": "m13.jpg",
+     "tipo": "mapa",
+     "t": "Petróleo junto a las Malvinas",
+     "s": "El yacimiento de Sea Lion, al norte de las islas",
+     "h": [
+      "Economía"
+     ],
+     "w": 461,
+     "hh": 533
+    }
+   ]
+  }
+ ],
+ "antiguas": [
+  {
+   "i": "765060744811266048",
+   "d": "2024-10-22",
+   "u": "765060744811266048/minieconomist",
+   "t": "Vuelven los minigráficos de The Economist",
+   "im": "https://64.media.tumblr.com/6495cabe34222a1a3904f40c8fd4e3ee/203142e3fd3a60db-6c/s400x600/35a9b0530f1def78ff7eee1b87ba0d0daed019e9.png"
+  },
+  {
+   "i": "768949248992722944",
+   "d": "2024-12-04",
+   "u": "768949248992722944/minieconomist",
+   "t": "Los minigráficos de otoño de The Economist",
+   "im": "https://64.media.tumblr.com/b9e80f2029ed82774bf7553b3fffe755/2e28a56cb2f81148-58/s400x600/99ae6c0332c70cef04e1aeb7c87aca8a2cc08f17.png"
+  },
+  {
+   "i": "773487650946547712",
+   "d": "2025-01-23",
+   "u": "773487650946547712/economitos",
+   "t": "Los minigráficos del invierno de The Economist",
+   "im": "https://64.media.tumblr.com/a555865c29637e9fae07ec6e5e79a68a/acd353cf2cab74d1-46/s400x600/c3d5bf1efa66679ad608a70bf6c12e4712514e97.png"
+  },
+  {
+   "i": "787798258775949312",
+   "d": "2025-06-30",
+   "u": "787798258775949312/ecografiquitos",
+   "t": "Los minigráficos de junio de The Economist",
+   "im": "https://64.media.tumblr.com/b39a2a0668410a071cca15e4a20f9cb8/350b27fc839c4d63-4a/s400x600/a057a313b8d5353e98787c9e9cd975f2454d4a95.png"
+  },
+  {
+   "i": "791780961752891392",
+   "d": "2025-08-13",
+   "u": "791780961752891392/economitos",
+   "t": "Los minigráficos del verano de The Economist",
+   "im": "https://64.media.tumblr.com/a1358db904b314b79cdbce9568168375/aee86882ecd4fe68-b2/s400x600/593972aa912eaa4db19de39aefffd4c35ab88586.png"
+  },
+  {
+   "i": "798217898451746816",
+   "d": "2025-10-23",
+   "u": "798217898451746816/econographs",
+   "t": "Los minigráficos de octubre de The Economist",
+   "im": "https://64.media.tumblr.com/1aa6ec2a2cec96946ab41e3ceca01d5b/1bd7e0af6ba7b8cd-a9/s400x600/3c3e7b43e6673a7cc80fe85714aaaecc2132cb75.png"
+  },
+  {
+   "i": "802662488828166144",
+   "d": "2025-12-11",
+   "u": "802662488828166144/economist",
+   "t": "Los minigráficos del otoño de The Economist",
+   "im": "https://64.media.tumblr.com/a2400a5bf94b47d1af6f4f19c927a488/6bbc4e44f0ebd653-0c/s400x600/ff54ab941608b323dac09ff6667a7100e598d701.png"
+  },
+  {
+   "i": "807553937902272512",
+   "d": "2026-02-03",
+   "u": "807553937902272512/economitos",
+   "t": "Groenlandia, megaciudades y Venezuela en minigráficos",
+   "im": "https://64.media.tumblr.com/f7e029481f9bf3f56f2d22807da2b79f/cd8721dbd487a57a-19/s400x600/0a85391b022c2e03924f4d2a1ae5262406c0bd1d.png"
+  },
+  {
+   "i": "811524711206043648",
+   "d": "2026-03-19",
+   "u": "811524711206043648/ecographs",
+   "t": "Irán, Epstein y China en minigráficos",
+   "im": "https://64.media.tumblr.com/a0cfd1096140a29c7eacb324adacf790/ee2601b768a34446-a3/s400x600/c8304356cd5c6fd2c48369b4fe1b43b0817562a0.png"
+  },
+  {
+   "i": "816403071730122753",
+   "d": "2026-05-12",
+   "u": "816403071730122753/econographs",
+   "t": "Irán, Ormuz y aranceles en minigráficos",
+   "im": "https://64.media.tumblr.com/d6b5ea06cbe3cb461de5b1a7bdb02380/f70bdb1d5a933b38-3f/s400x600/dac34b9cdc3991a684df01406ca2234ad244e4a8.png"
+  },
+  {
+   "i": "819782299963064320",
+   "d": "2026-06-18",
+   "u": "819782299963064320/economitos",
+   "t": "Mundial, natalidad y agua en minigráficos",
+   "im": "https://64.media.tumblr.com/f6517a125d92b0ab947c0de00330805b/22f3d30499bb5c4d-56/s400x600/50de432ebfaeeadc1e3465b3b4e8a658d56dbbe6.png"
+  },
+  {
+   "i": "824032837894307840",
+   "d": "2026-08-04",
+   "u": "824032837894307840/economitos",
+   "t": "Calor e inteligencia artificial en minigráficos",
+   "im": "https://64.media.tumblr.com/f5c84b3b2b7769fe8f21375b2dc12765/22b8dffd15b884e4-5c/s400x600/d0112ef56bb5fc2bfecbc664ea1d63710581e7f7.jpg"
+  },
+  {
+   "i": "831006640810639360",
+   "d": "2026-10-20",
+   "u": "831006640810639360/economitos",
+   "t": "Las guerras y la economía, en minigráficos",
+   "im": "https://64.media.tumblr.com/1cca87a25ea2e74463f11df61a404519/7302b4dec07e85a6-f5/s400x600/269223e7d36707cb973c28d4150f8c47e3b41f66.png"
+  }
+ ]
+}
