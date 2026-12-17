@@ -1671,7 +1671,7 @@ function ajustes(body,aj,s){if(!aj)return;
 function post(art,meta,cat,medido){
  var id=rid(art), d=art.dataset.date, mt=meta[id];
  // especial web con p\u00e1gina propia en la web (/eps50, /bienvenida\u2026): el post lleva directamente a ella (fichas, archivo, buscador\u2026)
- var ajE=(AJ[id]||{}).enlace||'';if(mt&&mt[0]==='w'&&/^(https?:\/\/(www\.)?inconsolata\.com)?\/[a-z0-9-]+\/?$/.test(ajE)&&!/[?&]ver=post/.test(location.search)){location.replace(ajE.replace(/^https?:\/\/(www\.)?inconsolata\.com/,''));return;}
+ var ajE=(AJ[id]||{}).enlace||'';if(mt&&mt[0]==='w'&&/^(https?:\/\/(www\.)?inconsolata\.com)?\/[a-z0-9-]+\/?(#[a-z0-9-]+)?$/.test(ajE)&&!/[?&]ver=post/.test(location.search)){location.replace(ajE.replace(/^https?:\/\/(www\.)?inconsolata\.com/,''));return;}
  // post reci\u00e9n publicado que a\u00fan no est\u00e1 en los datos (se actualizan cada hora): la secci\u00f3n sale de sus etiquetas
  if(!mt){var tg0=(art.dataset.tags||'').toLowerCase().split('|');var has=function(r){return tg0.some(function(t){return r.test(t);});};
   mt=[has(/^especial ?web$/)?'w':has(/^mucho ?m[a\u00e1]s$/)?'m':has(/^extra!?$/)?'x':has(/^detallitos$/)?'d':has(/^metablog$/)?'b':has(/^offtopic$/)?'o':'',[],[],[],[]];}
