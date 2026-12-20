@@ -545,5 +545,30 @@
     "genero": "autora",
     "oficio": "cartógrafa",
     "texto": "Cartógrafa. Firma los mapas del Dossier de La Vanguardia."
+  },
+  "Tiago Cardoso": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "texto": "Firma gráficos en Folha de S.Paulo."
+  },
+  "Catherine Doutey": {
+    "genero": "autora",
+    "oficio": "infografista",
+    "texto": "Firma infografías en Courrier International."
+  },
+  "Lea Berndorfer": {
+    "genero": "autora",
+    "oficio": "infografista",
+    "texto": "Firma infografías en el semanario alemán Die Zeit."
+  },
+  "Yafet Luna": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "texto": "Firma infografías en el diario mexicano El Universal."
+  },
+  "C. J. Robinson": {
+    "genero": "autor",
+    "oficio": "periodista de datos",
+    "texto": "Firma gráficos de datos en The New York Times."
   }
 }

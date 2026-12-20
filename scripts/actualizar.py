@@ -284,6 +284,8 @@ def fecha_trabajo(texto, fecha_post):
     except Exception:
         return ''
     mejor = None
+    # periodos «del 17 de diciembre de 2026 al 6 de enero de 2027» (revistas con varias semanas): cuenta el primer día
+    texto = re.sub(r'(?i)(\bdel\s+\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+(?:de|del)\s+\d{4})?)\s+al\s+\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+(?:de|del)\s+\d{4})?', r'\1', texto or '')
     for d, mes, y in FECHA_RE.findall(texto or ''):
         m = MES_N.get(mes.lower().replace('setiembre', 'septiembre'))
         try:
