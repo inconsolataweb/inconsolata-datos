@@ -1174,7 +1174,7 @@ function muchoPag(A,cat){
   '<span class="rom">'+(r?esc(r.toUpperCase()):esc(p.t))+'</span><span class="meta">'+(r?'Semana '+romAnum(r)+' \u00b7 ':'')+fecha(p.d)+'</span><span class="med">'+esc(med(p,3))+'</span></a></li>';};
  var html='<div class="mmp-band"><div class="wrap">'+crumbs([['Archivo','/archive'],['Mucho m\u00e1s']])+'<div class="mmp-top"><div><span class="caps mmp-k">La semana en infograf\u00edas</span><h1 class="soft">mucho m\u00e1s<i>\u00bb</i></h1>'+
   '<p>Cada fin de semana, lo mejor del periodismo visual de los \u00faltimos siete d\u00edas. Desde noviembre de 2011, sin faltar a la cita.</p></div>'+
-  '<div class="mmp-cifras"><div><b>'+mil(L.length)+'</b><span>entregas</span></div><div><b>'+mil(tot)+'</b><span>trabajos</span></div><div><b>'+mil(nMed)+'</b><span>medios</span></div><div><b>'+(tot/C.length).toFixed(1).replace('.',',')+'</b><span>trabajos por entrega</span></div></div></div>'+
+  '<div class="mmp-cifras"><div><b>'+mil(Math.max(L.length,romAnum(r0)))+'</b><span>entregas</span></div><div><b>'+mil(tot)+'</b><span>trabajos</span></div><div><b>'+mil(nMed)+'</b><span>medios</span></div><div><b>'+(tot/C.length).toFixed(1).replace('.',',')+'</b><span>trabajos por entrega</span></div></div></div>'+
   '<div class="mmp-roman" aria-hidden="true">'+esc((r0||'').toUpperCase())+'</div></div></div>'+
   '<div class="wrap">'+ult+
   '<section class="mmp-sec"><div class="mmp-h"><h2 class="soft">El pulso <em>semanal</em></h2><p>Trabajos de cada entrega, una barra por semana. La l\u00ednea marca la media de cada a\u00f1o.</p></div><div class="mmp-chart">'+svg+'</div></section>'+
