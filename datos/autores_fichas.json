@@ -570,5 +570,19 @@
     "genero": "autor",
     "oficio": "periodista de datos",
     "texto": "Firma gráficos de datos en The New York Times."
+  },
+  "Chris Riddell": {
+    "genero": "autor",
+    "oficio": "ilustrador",
+    "pais": "Reino Unido",
+    "cc": "gb",
+    "texto": "Ilustrador, autor de libros infantiles y caricaturista político británico nacido en Ciudad del Cabo en 1962. Dibuja la viñeta política semanal de The Observer desde 1995 y fue Children's Laureate del Reino Unido entre 2015 y 2017."
+  },
+  "Javier de Juan": {
+    "genero": "autor",
+    "oficio": "ilustrador",
+    "pais": "España",
+    "cc": "es",
+    "texto": "Pintor, dibujante, grabador y muralista nacido en Linares en 1958 y formado en arquitectura en Madrid. Figura de la imagen visual de la Movida madrileña, su obra aparece en ABC, El País y El Mundo."
   }
 }
