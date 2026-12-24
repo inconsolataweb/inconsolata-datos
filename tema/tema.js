@@ -707,7 +707,9 @@ function avisos(A){var hoy=hoyISO(),vig=function(a){return (!a.desde||a.desde<=h
  // tira bajo la cabecera
  var T=A.tira,tb=document.getElementById('tira');
  if(tb&&T&&T.t&&vig(T)&&cerr.indexOf('tira:'+avisoId(T))<0){
-  tb.innerHTML='<span class="tr-k">'+esc(T.k||'Aviso')+'</span><a class="tr-t soft" href="'+esc(T.u||'#')+'">'+destaca(T.t)+(/\u00bb\s*$/.test(T.t)?'':' <span class="tr-q">\u00bb</span>')+'</a><button class="x" aria-label="Cerrar aviso">\u00d7</button>';tb.hidden=false;
+  // \u00abestilo\u00bb: variante de color de la tira (p. ej. "navidad"); sin enlace (\u00abu\u00bb) el texto no lleva \u00bb ni es clicable
+  tb.className='tira'+(T.estilo?' tira-'+String(T.estilo).replace(/[^a-z0-9-]/g,''):'');
+  tb.innerHTML='<span class="tr-k">'+esc(T.k||'Aviso')+'</span>'+(T.u?'<a class="tr-t soft" href="'+esc(T.u)+'">'+destaca(T.t)+(/\u00bb\s*$/.test(T.t)?'':' <span class="tr-q">\u00bb</span>')+'</a>':'<span class="tr-t soft">'+destaca(T.t)+'</span>')+'<button class="x" aria-label="Cerrar aviso">\u00d7</button>';tb.hidden=false;
   tb.querySelector('.x').addEventListener('click',function(){cerr.push('tira:'+avisoId(T));ls('inc-avisos-cerrados',cerr.slice(-40));tb.hidden=true;});}
  // ligeros
  var Lg=(A.ligeros||[]).filter(function(a){return !a.desde||a.desde<=hoy;}).sort(function(a,b){return (b.f||'').localeCompare(a.f||'');});

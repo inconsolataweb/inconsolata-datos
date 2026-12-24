@@ -36,6 +36,15 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
         '<div class="mh-prog" aria-hidden="true"><span id="mh-bar"></span></div></div>')
 
 TCSS = """
+/* tira de aviso navideña: rojo con ribete verde y blanco, texto en blanco */
+.tira.tira-navidad{background:#B3121F;color:#fff;border-bottom:0;box-shadow:inset 0 -6px 0 #1E6B3A,inset 0 -9px 0 #fff;padding:16px 20px 22px!important;margin:0 0 18px;position:relative;overflow:hidden}
+.tira.tira-navidad::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(circle,#fff 1.4px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,14px 21px}
+.tira.tira-navidad>*{position:relative}
+.tira.tira-navidad .tr-k{color:#FFE27A}
+.tira.tira-navidad .tr-t,.tira.tira-navidad .x{color:#fff}
+.tira.tira-navidad .tr-t em{color:#FFE27A}
+.tira.tira-navidad .tr-q{color:#FFE27A}
+
 /* especial web con mosaico (Economitos): cuadrícula de piezas que van girando */
 .ew-mz .ew-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
 .ewz{justify-self:end;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--ink);padding:6px;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--yellow);transform:rotate(1.2deg);text-decoration:none}
