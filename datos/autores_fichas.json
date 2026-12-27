@@ -584,5 +584,76 @@
     "pais": "España",
     "cc": "es",
     "texto": "Pintor, dibujante, grabador y muralista nacido en Linares en 1958 y formado en arquitectura en Madrid. Figura de la imagen visual de la Movida madrileña, su obra aparece en ABC, El País y El Mundo."
+  },
+  "José Antonio Álvarez": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es",
+    "texto": "Infografista de El País, donde firma gráficos de ciencia, espacio y actualidad. También ha firmado como José A. Álvarez Iguacel."
+  },
+  "Luis de la Fuente": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "México",
+    "cc": "mx"
+  },
+  "Armando Armenta": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "México",
+    "cc": "mx"
+  },
+  "Marcos Jiménez": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
+  },
+  "María Pedreda": {
+    "genero": "autora",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
+  },
+  "Francisco Doménech": {
+    "genero": "autor",
+    "oficio": "periodista científico",
+    "pais": "España",
+    "cc": "es"
+  },
+  "Adina Renner": {
+    "genero": "autora",
+    "oficio": "infografista"
+  },
+  "F. Javier Bienzobas": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
+  },
+  "Miguel Roselló": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
+  },
+  "Dina Sánchez": {
+    "genero": "autora",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
+  },
+  "Guilbert Gates": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "Estados Unidos",
+    "cc": "us"
+  },
+  "Josh Holder": {
+    "genero": "autor",
+    "oficio": "infografista",
+    "pais": "Estados Unidos",
+    "cc": "us"
   }
 }
