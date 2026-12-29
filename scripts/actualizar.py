@@ -155,6 +155,41 @@ def es_portadilla(sec, k, im, fecha):
     return (r >= 4.5 and 1200 <= im['w'] <= 1400) or (sec == 'muchomas' and k == 0 and r >= 4.5) or \
            (sec == 'muchomas' and k == 0 and 2.6 <= r <= 2.9 and fecha >= '2013')
 
+# posts con vídeo (desde el 29 de diciembre de 2026): el MP4, su fotograma de portada y sus medidas, para el reproductor del tema
+VIDEO_DESDE = '2026-12-29'
+def video_de(p):
+    try:
+        u, po, w, h = p.get('video_url') or '', p.get('thumbnail_url') or '', p.get('thumbnail_width') or 0, p.get('thumbnail_height') or 0
+        if not u:
+            cu = (p.get('body') or '') + (p.get('caption') or '')
+            for raw in re.findall(r"data-npf='([^']+)'", cu) + re.findall(r'data-npf="([^"]+)"', cu):
+                try:
+                    j = json.loads(html.unescape(raw))
+                except Exception:
+                    continue
+                if j.get('type') != 'video':
+                    continue
+                md = j.get('media') or {}
+                if isinstance(md, list): md = md[0] if md else {}
+                u = md.get('url') or j.get('url') or ''
+                w, h = md.get('width') or 0, md.get('height') or 0
+                pst = j.get('poster') or []
+                if isinstance(pst, dict): pst = [pst]
+                po = (pst[0] or {}).get('url', '') if pst else ''
+                if u: break
+            if not u:
+                m = re.search(r'<video\b[^>]*>.*?</video>', cu, re.S | re.I)
+                if m:
+                    v = m.group(0)
+                    u = attr(v, 'src') or (re.search(r'<source[^>]*src="([^"]+)"', v) or [None, ''])[1]
+                    po = attr(v, 'poster') or po
+        if not u or not re.match(r'https?://', u):
+            return None
+        return {k: v for k, v in (('u', u), ('p', po), ('w', int(w or 0)), ('h', int(h or 0))) if v}
+    except Exception as e:
+        print('vídeo: no se pudo leer', p.get('id'), e)
+        return None
+
 def miniatura(im, ancho=400):
     """Versión pequeña de una imagen. En las imágenes nuevas de Tumblr cada tamaño tiene otro nombre de archivo,
     así que hay que elegirla de su lista de tamaños (srcset); cambiar el tamaño en la URL da un enlace roto."""
@@ -441,6 +476,11 @@ def clasificar(p):
                 tipos.append(c)
                 break
     th = next((im for im in ims if not im['cover']), ims[0] if ims else None)
+    # post de vídeo sin imágenes: su miniatura es el fotograma de portada del vídeo
+    if not th and fecha >= VIDEO_DESDE:
+        _vd = video_de(p)
+        if _vd and _vd.get('p'):
+            th = {'url': _vd['p'], 'w': _vd.get('w'), 'h': _vd.get('h'), 'ss': [], 'cover': False}
     # piezas de mucho más y EXTRA!: imagen, tipo, medios, autores y etiquetas de cada trabajo (para las fichas y los especiales)
     piezas = []
     if sec in ('muchomas', 'extra'):
@@ -600,6 +640,7 @@ def clasificar(p):
         'im': (AJ.get(str(p['id'])) or {}).get('imagen') or (miniatura(th) if th else ''), 'r': (AJ.get(str(p['id'])) or {}).get('imagen_r') or (round(th['w'] / th['h'], 2) if th and th.get('w') and th.get('h') else 1.3),
         'n': len(ims),
         **({'f': ftr} if ftr and ftr != fecha else {}),
+        **({'vd': video_de(p)} if fecha >= VIDEO_DESDE and video_de(p) else {}),
         '_res': resumen(texto),
         '_im2': (AJ.get(str(p['id'])) or {}).get('imagen') or (miniatura(th, 640) if th else ''),
         '_pz': piezas or None,
@@ -811,7 +852,8 @@ def escribir_meta(idx):
     for e in sorted(ESP, key=lambda e: (bool(e.get('cap_de')), -len(e['posts']))):
         for i in e['posts']:
             ESP_POST[i] = e['slug']
-    meta = {q['i']: [q['s'], q['k'], q['m'], q['a'], q['h']] + ([ESP_POST[q['i']]] if q['i'] in ESP_POST else []) for q in idx['posts']}
+    # [sección, tipos, medios, autores, temas, especial?, vídeo?]
+    meta = {q['i']: [q['s'], q['k'], q['m'], q['a'], q['h']] + ([ESP_POST.get(q['i'], ''), q['vd']] if q.get('vd') else [ESP_POST[q['i']]] if q['i'] in ESP_POST else []) for q in idx['posts']}
     json.dump(meta, open(D('meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     FM = json.load(open(D('fichas_medios.json')))
     AS = json.load(open(D('assets.json')))

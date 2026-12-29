@@ -186,6 +186,41 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
+/* posts con v\ed deo: el v\ed deo arriba, entero en pantalla */
+body.v-vid .post .title{padding-bottom:22px}
+body.v-vid .post .title h1{font-size:clamp(34px,3.6vw,58px);line-height:1.02}
+.vhero{margin:0 0 44px;display:flex;justify-content:center}
+.vh-box{position:relative;background:#000;width:100%;aspect-ratio:var(--r,1.778);box-shadow:8px 8px 0 var(--ink);outline:none;overflow:hidden}
+.vh-box video,.vh-box iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:contain;background:#000}
+.vh-box:fullscreen{box-shadow:none;width:100%!important;height:100%!important}
+.vh-box:-webkit-full-screen{box-shadow:none;width:100%!important;height:100%!important}
+.vh-snd{position:absolute;left:16px;top:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:0;background:var(--yellow);color:var(--ink);font:800 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 10px 11px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.vh-snd svg{width:18px;height:18px}
+.vh-snd:hover{background:#fff}
+.vh-snd[hidden]{display:none}
+.vh-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:none;color:#fff;cursor:pointer;padding:0}
+.vh-big svg{width:84px;height:84px;padding:14px;background:var(--yellow);color:var(--ink);border-radius:50%;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.vh-big:hover svg{transform:scale(1.06)}
+.vh-big-t{font:800 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 9px}
+.vh-big[hidden]{display:none}
+.vh-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:12px;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.vh-box.ver .vh-ctl,.vh-box.pausado .vh-ctl,.vh-box:focus-within .vh-ctl{opacity:1;transform:none;pointer-events:auto}
+.vh-ctl button{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer;padding:0}
+.vh-ctl button:hover{color:var(--yellow)}
+.vh-ctl svg{width:22px;height:22px}
+.vh-pp .i-pl,.vh-box.pausado .vh-pp .i-pa{display:none}
+.vh-box.pausado .vh-pp .i-pl{display:inline}
+.vh-mu .i-off,.vh-box.mudo .vh-mu .i-on{display:none}
+.vh-box.mudo .vh-mu .i-off{display:inline}
+.vh-t,.vh-d{flex:none;font:700 12px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.vh-bar{position:relative;flex:1;height:18px;cursor:pointer;touch-action:none;outline:none}
+.vh-bar::before,.vh-bar i{content:'';position:absolute;left:0;top:7px;height:4px;width:100%;background:rgba(255,255,255,.28)}
+.vh-bar .vh-buf{width:0;background:rgba(255,255,255,.45)}
+.vh-bar .vh-prog{width:0;background:var(--yellow)}
+.vh-bar .vh-prog::after{content:'';position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--yellow);opacity:0;transition:opacity .15s}
+.vh-bar:hover .vh-prog::after,.vh-bar:focus-visible .vh-prog::after{opacity:1}
+.vh-bar:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media (max-width:640px){.vhero{margin:0 calc(50% - 50vw) 28px}.vh-box{box-shadow:none}.vh-ctl{gap:6px;padding:22px 8px 6px}.vh-snd{left:10px;top:10px;font-size:12px;padding:8px 11px 8px 9px}.vh-big svg{width:68px;height:68px}}
 /* tira de aviso navide\f1 a: rojo con ribete verde y blanco, texto en blanco */
 .tira.tira-navidad{background:#B3121F;color:#fff;border-bottom:0;box-shadow:inset 0 -6px 0 #1E6B3A,inset 0 -9px 0 #fff;padding:16px 20px 22px!important;margin:0 0 18px;position:relative;overflow:hidden}
 .tira.tira-navidad::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(circle,#fff 1.4px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,14px 21px}
