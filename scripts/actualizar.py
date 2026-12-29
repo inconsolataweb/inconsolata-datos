@@ -171,7 +171,8 @@ def video_de(p):
                     continue
                 md = j.get('media') or {}
                 if isinstance(md, list): md = md[0] if md else {}
-                u = md.get('url') or j.get('url') or ''
+                # «url» es el archivo original (a su resolución); el de «media» es la copia de Tumblr a 720p
+                u = j.get('url') or md.get('url') or ''
                 w, h = md.get('width') or 0, md.get('height') or 0
                 pst = j.get('poster') or []
                 if isinstance(pst, dict): pst = [pst]
