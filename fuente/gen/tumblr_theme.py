@@ -842,7 +842,7 @@ function post(art,meta,cat,medido){
  if(esp)cr+='<i>»</i><a class="k-esp" href="/especiales#'+esc(esp.slug)+'">'+esc(esp.n)+'</a>';
  if(meds.length>3)cr+='<i>»</i><span>'+meds.length+' medios</span>';
  else if(meds.length)cr+='<i>»</i>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>';}).join(', ').replace(/, (<a [^>]*>[^<]*<\/a>)$/,' y $1');
- if(VID)cr='<span>Vídeo</span>'+(meds.length>3?'<i>»</i><span>'+meds.length+' medios</span>':meds.length?'<i>»</i>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>';}).join(', ').replace(/, (<a [^>]*>[^<]*<\/a>)$/,' y $1'):'');
+ if(VID)cr='<span>Vídeo</span>'+(esp?'<i>»</i><a class="k-esp" href="/especiales#'+esc(esp.slug)+'">'+esc(esp.n)+'</a>':'')+(meds.length>3?'<i>»</i><span>'+meds.length+' medios</span>':meds.length?'<i>»</i>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>';}).join(', ').replace(/, (<a [^>]*>[^<]*<\/a>)$/,' y $1'):'');
  art.querySelector('.crumbs').innerHTML=cr;
  if(d<LANZAMIENTO)art.querySelector('.legacy').hidden=false;
  // cuerpo: fuera el «⩔» inicial, letra capitular, línea de fuente como bloque negro, fuera la caja de apoyo antigua
