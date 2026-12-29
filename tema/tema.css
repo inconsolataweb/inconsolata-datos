@@ -187,6 +187,38 @@ footer{background:var(--ink);color:var(--paper)}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
 /* posts con v\ed deo: el v\ed deo arriba, entero en pantalla */
+/* posts con v\ed deo: p\e1 gina en negro y cabecera m\ed nima (solo el logo), para que mande el v\ed deo */
+body.v-vid{--paper:#000;--ink:#F2EFE8;--muted:#8F8B82;background:#000;color:#F2EFE8}
+html:has(body.v-vid){background:#000}
+body.v-vid .nieve-nav,body.v-vid #mini-head,body.v-vid .head .hd-right,body.v-vid .lite-bar .lb-nov,body.v-vid .lite-bar .lb-btn,body.v-vid .tira,body.v-vid .legacy{display:none!important}
+body.v-vid .head,body.v-vid .lite-bar{background:#000;border-bottom:0!important;box-shadow:none}
+body.v-vid .head{padding-top:26px;padding-bottom:6px;min-height:0}
+body.v-vid .brand,body.v-vid .lb-brand{color:#fff;font-size:42px}
+body.v-vid .brand span,body.v-vid .lb-brand span{color:var(--yellow)}
+body.v-vid .lite-bar .lb-menu{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+body.v-vid .lite-bar .lb-h i{background:#fff}
+body.v-vid .post .crumbs{color:var(--yellow);padding-top:28px}
+body.v-vid .post .crumbs a,body.v-vid .post .crumbs span{color:var(--yellow)}
+body.v-vid .post .crumbs i{color:#fff;opacity:.5}
+body.v-vid .post .title{padding-top:6px}
+body.v-vid .post .title h1{color:#fff}
+body.v-vid .post .title h1 em{color:var(--yellow)}
+body.v-vid .post .title .big-ico{display:none}
+body.v-vid .vh-box{box-shadow:none}
+body.v-vid .ficha{background:#111;color:#F2EFE8;box-shadow:none;border:1px solid #2A2A2A;transform:none}
+body.v-vid .ficha .tape{display:none}
+body.v-vid .ficha a{color:#fff}
+body.v-vid .body a{color:#fff}
+body.v-vid .fuente{background:#111;color:#F2EFE8;box-shadow:none;border-left:4px solid var(--yellow)}
+body.v-vid .fuente i{color:var(--yellow)}
+body.v-vid .share a,body.v-vid .share button{background:#111;color:#fff;border-color:#2A2A2A}
+body.v-vid .pn{border-color:#2A2A2A}
+body.v-vid .pn a+a{border-color:#2A2A2A}
+body.v-vid .support,body.v-vid .support *{color:#16140F}
+body.v-vid .support{box-shadow:none}
+body.v-vid .vh-snd,body.v-vid .vh-big svg{box-shadow:none}
+body.v-vid .pn,body.v-vid .pn a{border-top-color:#2A2A2A}
+body.v-vid footer{background:#000;color:#F2EFE8;border-top:1px solid #2A2A2A}
 body.v-vid .post .title{padding-bottom:22px}
 body.v-vid .post .title h1{font-size:clamp(34px,3.6vw,58px);line-height:1.02}
 .vhero{margin:0 0 44px;display:flex;justify-content:center}

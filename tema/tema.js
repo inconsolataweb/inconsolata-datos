@@ -1771,6 +1771,7 @@ function post(art,meta,cat,medido){
  var esp=mt[5]&&cat.esp&&cat.esp[mt[5]]?{slug:mt[5],n:cat.esp[mt[5]]}:null;
  var body=art.querySelector('.body'), raw=art.querySelector('.post-raw'); unwrap(body);
  var VID=(d>=VIDEO_DESDE&&s!=='m'&&s!=='x'&&!medido)?videoDe(art,body,mt,id):null;if(VID&&VID.el&&!VID.ifr)VID.el.remove();
+ if(VID)document.body.classList.add('v-vid');
  // im\u00e1genes: fotos \u00abantiguas\u00bb de Tumblr + figuras del cuerpo (formato nuevo)
  var ims=[];
  [].forEach.call(raw.querySelectorAll('img[data-hr]'),function(i){ims.push({src:i.dataset.hr,w:+i.dataset.w||0,h:+i.dataset.h||0,cap:''});});
@@ -1810,6 +1811,7 @@ function post(art,meta,cat,medido){
  if(esp)cr+='<i>\u00bb</i><a class="k-esp" href="/especiales#'+esc(esp.slug)+'">'+esc(esp.n)+'</a>';
  if(meds.length>3)cr+='<i>\u00bb</i><span>'+meds.length+' medios</span>';
  else if(meds.length)cr+='<i>\u00bb</i>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>';}).join(', ').replace(/, (<a [^>]*>[^<]*<\/a>)$/,' y $1');
+ if(VID)cr='<span>V\u00eddeo</span>'+(meds.length>3?'<i>\u00bb</i><span>'+meds.length+' medios</span>':meds.length?'<i>\u00bb</i>'+meds.map(function(m){return '<a href="'+fichaMedio(m)+'">'+esc(m.n)+'</a>';}).join(', ').replace(/, (<a [^>]*>[^<]*<\/a>)$/,' y $1'):'');
  art.querySelector('.crumbs').innerHTML=cr;
  if(d<LANZAMIENTO)art.querySelector('.legacy').hidden=false;
  // cuerpo: fuera el \u00ab\u2a54\u00bb inicial, letra capitular, l\u00ednea de fuente como bloque negro, fuera la caja de apoyo antigua
