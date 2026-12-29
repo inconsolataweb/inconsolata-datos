@@ -726,6 +726,16 @@ def main():
         for z in q.get('pz') or []:
             if len(z) > 3 and isinstance(z[3], list):
                 z[3] = [i for i in z[3] if i not in malos]
+    # resúmenes del año: cada «resumen AAAA» nuevo es un capítulo más del especial «Resúmenes del año»
+    _madre = next((e for e in ESP if e['slug'] == 'resumenes-del-ano'), None)
+    if _madre is not None:
+        for _y in sorted({t.lower()[-4:] for q in posts for t in q.get('_tags') or [] if re.match(r'^resumen 20\d\d$', t.lower())}):
+            _sl = 'resumen-' + _y
+            if not any(e['slug'] == _sl for e in ESP):
+                ESP.insert(ESP.index(_madre), {'titulo': 'Resumen ' + _y, 'slug': _sl, 'tags': ['resumen ' + _y], 'tema': 'Resúmenes del año', 'posts': [],
+                                               'padre': 'Resúmenes del año', 'cap_de': 'resumenes-del-ano'})
+                _madre['capitulos'] = sorted(set(_madre.get('capitulos', [])) | {_sl}, reverse=True)
+                print('Nuevo especial', _sl)
     # especiales: posts con su etiqueta
     for e in ESP:
         ks = {nz(t).replace(' ', '') for t in e['tags']}
