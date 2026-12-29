@@ -37,6 +37,9 @@ HEAD = (f'<header class="head"><a href="/" class="brand soft" aria-label="incons
 
 TCSS = """
 /* posts con vídeo: el vídeo arriba, entero en pantalla */
+.ph:has(>.vid-b){position:relative}
+.vid-b{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;font:800 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px 7px 8px}
+.vid-b svg{width:16px;height:16px;color:var(--yellow)}
 /* posts con vídeo: página en negro y cabecera mínima (solo el logo), para que mande el vídeo */
 body.v-vid{--paper:#000;--ink:#F2EFE8;--muted:#8F8B82;background:#000;color:#F2EFE8}
 html:has(body.v-vid){background:#000}

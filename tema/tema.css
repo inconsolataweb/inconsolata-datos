@@ -187,6 +187,9 @@ footer{background:var(--ink);color:var(--paper)}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
 /* posts con v\ed deo: el v\ed deo arriba, entero en pantalla */
+.ph:has(>.vid-b){position:relative}
+.vid-b{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;font:800 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px 7px 8px}
+.vid-b svg{width:16px;height:16px;color:var(--yellow)}
 /* posts con v\ed deo: p\e1 gina en negro y cabecera m\ed nima (solo el logo), para que mande el v\ed deo */
 body.v-vid{--paper:#000;--ink:#F2EFE8;--muted:#8F8B82;background:#000;color:#F2EFE8}
 html:has(body.v-vid){background:#000}
