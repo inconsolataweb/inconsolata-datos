@@ -655,5 +655,40 @@
     "oficio": "infografista",
     "pais": "Estados Unidos",
     "cc": "us"
+  },
+  "Luiza Cauduro": {
+    "genero": "autora",
+    "oficio": "infografista"
+  },
+  "Gianluca Mezzofiore": {
+    "genero": "autor",
+    "oficio": "periodista visual",
+    "pais": "Italia",
+    "cc": "it"
+  },
+  "Malachy Browne": {
+    "genero": "autor",
+    "oficio": "periodista visual",
+    "pais": "Irlanda",
+    "cc": "ie",
+    "texto": "Productor sénior del equipo de investigaciones visuales de The New York Times."
+  },
+  "Jiawei Wang": {
+    "genero": "autora",
+    "oficio": "periodista visual"
+  },
+  "Agnes Chang": {
+    "genero": "autora",
+    "oficio": "infografista"
+  },
+  "Sebastián Casse": {
+    "genero": "autor",
+    "oficio": "infografista"
+  },
+  "Belén Araújo": {
+    "genero": "autora",
+    "oficio": "infografista",
+    "pais": "España",
+    "cc": "es"
   }
 }

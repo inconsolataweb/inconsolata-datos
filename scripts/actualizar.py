@@ -600,10 +600,14 @@ def clasificar(p):
                 pie = pies.get(k)
                 if not pie:
                     continue
-                mt = re.match(r'\s*([^()]+?)\s*(?:\((.*)\))?\s*$', pie)
-                if mt:
-                    md = medio_de(mt.group(1), fecha, [])
-                    piezas.append(pieza_de(mt.group(1), mt.group(2), fecha_li.get(md, ''), im, tipo_li.get(md, '')))
+                # «Medio (autores)»; el medio puede llevar su propio paréntesis: «La Razón (México) (A, B y C)»
+                gr = re.findall(r'\(([^()]*)\)', pie)
+                if len(gr) >= 2 or (gr and nz(pie.strip()) not in {nz(m_) for m_ in MED}):
+                    md_t, au_t = pie[:pie.rfind('(')].strip(), gr[-1]
+                else:
+                    md_t, au_t = pie.strip(), ''
+                md = medio_de(md_t, fecha, [])
+                piezas.append(pieza_de(md_t, au_t, fecha_li.get(md, ''), im, tipo_li.get(md, '')))
         elif lis and len(lis) == len(vis):
             for l, im in zip(lis, vis):
                 t_ = txt(l); b = BOLD_RE.findall(l); F = t_.split('|')
