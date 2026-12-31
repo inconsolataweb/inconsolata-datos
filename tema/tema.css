@@ -186,6 +186,64 @@ footer{background:var(--ink);color:var(--paper)}
 .lb.zoomed .lb-side{display:none}
 @media (max-width:700px){.lb-hint{display:none}.lb-side{display:none}}
 
+/* felicitaci\f3 n de a\f1 o nuevo bajo la cabecera de la portada */
+.fa27{position:relative;margin:34px 0 8px;padding:0 40px}
+.fa-in{position:relative;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,940px) minmax(0,1fr) 28px;align-items:center;gap:34px;padding:22px 0 20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden}
+.fa-puz{position:relative;aspect-ratio:2043/659;width:100%}
+.fa-p{position:absolute;display:block;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+.fa27.fin .fa-p,.fa27.go .fa-p{opacity:1}
+.fa27.go .fa-p{animation:fa-in .9s cubic-bezier(.2,.9,.25,1.25) both}
+.fa-p1{--dx:-38%;--dy:22%;--r:-14deg}
+.fa-p2{--dx:6%;--dy:-75%;--r:11deg}
+.fa-p3{--dx:-4%;--dy:80%;--r:-9deg}
+.fa-p4{--dx:42%;--dy:-18%;--r:13deg}
+.fa27.go .fa-p1{animation-delay:.15s}.fa27.go .fa-p2{animation-delay:.75s}.fa27.go .fa-p3{animation-delay:1.35s}.fa27.go .fa-p4{animation-delay:1.95s}
+@keyframes fa-in{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.86);filter:drop-shadow(10px 14px 0 rgba(22,20,15,.28))}
+ 18%{opacity:1}
+ 78%{transform:translate(0,0) rotate(0) scale(1.03);filter:drop-shadow(4px 6px 0 rgba(22,20,15,.22))}
+ 100%{opacity:1;transform:none;filter:drop-shadow(0 0 0 rgba(22,20,15,0))}}
+.fa27.go .fa-puz{animation:fa-clic .5s ease-out 2.85s both}
+@keyframes fa-clic{0%,100%{transform:none}40%{transform:scale(1.018)}}
+.fa-est{position:absolute;left:0;right:0;bottom:-2px;display:flex;pointer-events:none}
+.fa-est b{flex:1;text-align:center;font:800 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(6px)}
+.fa27.go .fa-est b{animation:fa-est 1.2s ease both}
+.fa27.go .fa-e1{animation-delay:.75s!important}.fa27.go .fa-e2{animation-delay:1.35s!important}.fa27.go .fa-e3{animation-delay:1.95s!important}.fa27.go .fa-e4{animation-delay:2.55s!important}
+@keyframes fa-est{0%{opacity:0;transform:translateY(6px)}25%,70%{opacity:1;transform:none;background:var(--paper)}100%{opacity:0}}
+.fa-txt{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fa-k{font:800 13px/1 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.fa-t{margin:0;font-family:'Fraunces',serif;font-style:italic;font-weight:900;font-size:clamp(52px,5.6vw,84px);line-height:.95;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;color:var(--ink);white-space:nowrap}
+.fa-w{display:block;font-size:.62em;margin-bottom:2px}
+.fa-y{display:inline-flex;background-image:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .06em}
+.fa-d{display:inline-block}
+.fa-u{position:relative;overflow:hidden;height:1em;line-height:1;vertical-align:top}
+.fa-r{display:flex;flex-direction:column}
+.fa-r i{font-style:inherit;height:1em;line-height:1;display:block}
+.fa27.fin .fa-r{transform:translateY(-50%)}
+.fa27.go .fa-r{animation:fa-roll .9s cubic-bezier(.3,1.5,.5,1) 3.65s both}
+@keyframes fa-roll{0%{transform:none}100%{transform:translateY(-50%)}}
+.fa27.go .fa-k,.fa27.go .fa-s,.fa27.go .fa-re{animation:fa-sube .6s ease both}
+.fa27.go .fa-k{animation-delay:2.55s}.fa27.go .fa-s{animation-delay:4.2s}.fa27.go .fa-re{animation-delay:4.6s}
+.fa27.go .fa-w,.fa27.go .fa-d,.fa27.go .fa-x{animation:fa-cae .55s cubic-bezier(.2,1.4,.4,1) both}
+.fa27.go .fa-w{animation-delay:2.75s}.fa27.go .fa-d:nth-child(1){animation-delay:2.95s}.fa27.go .fa-d:nth-child(2){animation-delay:3.05s}.fa27.go .fa-d:nth-child(3){animation-delay:3.15s}.fa27.go .fa-d:nth-child(4){animation-delay:3.25s}.fa27.go .fa-x{animation-delay:4.2s}
+.fa27.go .fa-y{animation:fa-mar .5s ease both 3.2s}
+@keyframes fa-mar{from{background-size:0 100%}to{background-size:100% 100%}}
+.fa-y{background-repeat:no-repeat;background-size:100% 100%}
+@keyframes fa-sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fa-cae{from{opacity:0;transform:translateY(-.5em) rotate(-6deg)}to{opacity:1;transform:none}}
+.fa-x{display:inline-block}
+.fa-s{font:500 15px/1.35 'Archivo',sans-serif;color:var(--ink);opacity:.8}
+.fa-re{border:0;background:none;padding:0;font:800 12px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:2px solid var(--yellow);padding-bottom:3px}
+.fa-re:hover{border-color:var(--ink)}
+.fa-cr{align-self:stretch;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(22,20,15,.25)}
+.fa-cr span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 10.5px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.65;white-space:nowrap}
+.fa-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fa-conf i{position:absolute;top:-12px;animation:fa-conf linear both}
+@keyframes fa-conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),360px) rotate(var(--g));opacity:0}}
+@media (max-width:1100px){.fa-in{grid-template-columns:minmax(0,1fr) 250px 24px;gap:22px}.fa-t{font-size:50px}}
+@media (max-width:760px){.fa27{padding:0 16px;margin:20px 0 4px}.fa-in{grid-template-columns:minmax(0,1fr) 20px;grid-template-areas:"puz cr" "txt cr";gap:14px 10px;padding:16px 0}
+ .fa-puz{grid-area:puz}.fa-txt{grid-area:txt;align-items:center;text-align:center}.fa-cr{grid-area:cr}.fa-cr span{font-size:9px}
+ .fa-t{font-size:46px}.fa-w{display:inline;font-size:1em;margin:0}.fa-est b{font-size:8px;letter-spacing:.08em}}
+html.lite .fa27{padding:0 14px}
 /* posts con v\ed deo: el v\ed deo arriba, entero en pantalla */
 .ph:has(>.vid-b){position:relative}
 .vid-b{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;font:800 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px 7px 8px}

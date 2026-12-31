@@ -7,5 +7,6 @@
  {"f": "2026-12-13", "t": "Nueva sección propia de «Mucho más»", "u": "/muchomas", "ico": "Datos y visualización"},
  {"f": "2026-11-01", "t": "Nace la nueva inconsolata»"}
 ],
-"faldon": {"t": "RESUMEN 2026 » Los repasos infográficos y fotográficos a todas las noticias que han definido este año", "u": "/especiales#resumen-2026", "ico": "Resúmenes del año"}
+"faldon": {"t": "RESUMEN 2026 » Los repasos infográficos y fotográficos a todas las noticias que han definido este año", "u": "/especiales#resumen-2026", "ico": "Resúmenes del año"},
+"anio": {"id": "feliz-2027", "anio": "2027", "desde": "2027-01-01", "hasta": "2027-01-01", "autor": "Albee Lu", "medio": "The Boston Globe", "dir": "assets/feliz2027/"}
 }
